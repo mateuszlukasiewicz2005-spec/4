@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Podstawy prawa — trening egzaminacyjny</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            paper: {
+              50: '#faf9f6',
+              100: '#f3f1ec',
+              200: '#e6e2d8',
+              300: '#d4cec0',
+            },
+            graphite: {
+              800: '#272624',
+              850: '#1f1e1c',
+              900: '#181715',
+              950: '#121110',
+            },
+            forest: {
+              600: '#2d5a43',
+              700: '#224634',
+              800: '#1a3628',
+            },
+            amberwarm: {
+              500: '#b4690e',
+              600: '#925309',
+              100: '#faeedc',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    /* Custom subtle scrollbar for question grid */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c8c2b4;
+      border-radius: 9999px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #42403c;
+    }
+  </style>
+</head>
+<body class="bg-paper-50 text-stone-900 dark:bg-graphite-950 dark:text-stone-100 min-h-screen transition-colors duration-150">
+  <!-- Storage fallback banner (hidden by default) -->
+  <div id="storage-banner" class="hidden bg-amberwarm-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-200 border-b border-amber-300 dark:border-amber-800 px-4 py-2 text-sm text-center">
+    Przeglądarka blokuje zapis lokalny (localStorage). Aplikacja działa w trybie pamięci tymczasowej — postęp będzie dostępny do zamknięcia karty.
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-paper-50/95 dark:bg-graphite-900/95 backdrop-blur border-b border-paper-200 dark:border-stone-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center justify-between gap-3">
+        <button onclick="app.navigate('stages')" class="flex items-center gap-2.5 text-left group">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-forest-700 text-paper-50 shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M5 8h14M6 8l-2.5 6a3 3 0 005 0L6 8zm12 0l-2.5 6a3 3 0 005 0L18 8zM8 21h8" />
+            </svg>
+          </span>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-stone-900 dark:text-stone-100 leading-tight">
+            Podstawy prawa — trening egzaminacyjny
+          </h1>
+        </button>
+
+        <button id="theme-toggle-mobile" onclick="app.toggleTheme()" aria-label="Przełącz tryb jasny/ciemny" class="sm:hidden p-2 rounded-xl border border-paper-300 dark:border-stone-700 bg-white dark:bg-graphite-800 text-stone-700 dark:text-stone-200">
+          <svg class="w-5 h-5 dark:hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+        </button>
+      </div>
+
+      <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto pb-0.5 sm:pb-0">
+        <button data-nav="stages" onclick="app.navigate('stages')" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-colors">
+          Etapy nauki
+        </button>
+        <button data-nav="stats" onclick="app.navigate('stats')" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-colors">
+          Statystyki i trudne pojęcia
+        </button>
+        <button data-nav="audit" onclick="app.navigate('audit')" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-colors">
+          Mapa pokrycia i audyt źródeł
+        </button>
+        <button id="theme-toggle-desktop" onclick="app.toggleTheme()" aria-label="Przełącz tryb jasny/ciemny" class="hidden sm:inline-flex items-center justify-center p-2 ml-1 rounded-xl border border-paper-300 dark:border-stone-700 bg-white dark:bg-graphite-800 text-stone-700 dark:text-stone-200 hover:bg-paper-100 dark:hover:bg-stone-800 transition-colors">
+          <svg class="w-4 h-4 dark:hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="app-root" class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Rendered dynamically by QuizApp -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 py-8 text-xs text-stone-500 dark:text-stone-400 border-t border-paper-200 dark:border-stone-800 mt-8">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <span>Opracowano na podstawie dostarczonych wykładów i list zagadnień (Tematy 5–9).</span>
+      <span id="footer-db-info">Baza pytań: 156 pytań</span>
+    </div>
+  </footer>
+
+  <!-- Custom Modal (Confirm Finish / JSON Import) -->
+  <div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="modal-box" class="bg-white dark:bg-graphite-850 border border-paper-200 dark:border-stone-700 rounded-2xl shadow-xl max-w-lg w-full p-6">
+      <!-- Content injected dynamically -->
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-stone-900 dark:bg-paper-100 text-paper-50 dark:text-stone-900 text-sm font-medium shadow-lg">
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. DANE: ETAPY, AUDYT ŹRÓDEŁ I KOMPLETNA BAZA 156 PYTAŃ
+       ===================================================================== */
+
+    const STAGES = [
+      { id: 1, label: 'Etap 1', title: 'Temat 5: Odpowiedzialność prawna', desc: 'Bezprawność, delikt, zasady odpowiedzialności, odp. cywilna, karna, karno-skarbowa, administracyjna, zbieg oraz inne rodzaje odpowiedzialności.', expectedCount: 38, source: '5. Odpowiedzialność prawna 2026.pdf' },
+      { id: 2, label: 'Etap 2', title: 'Temat 6: Konstytucyjne zasady ustroju państwa', desc: 'Państwo prawne, praworządność, wolność, godność, proporcjonalność, równe traktowanie, ochrona zaufania, suwerenność narodu, podział władzy, społeczeństwo obywatelskie, art. 90.', expectedCount: 27, source: '6. Zasady ustroju 2026.pdf' },
+      { id: 3, label: 'Etap 3', title: 'Temat 7.3: Władza ustawodawcza', desc: 'Sejm i Senat, mandat wolny, komisje a plenum, funkcja ustawodawcza, kontrolna (wotum nieufności) i kreacyjna parlamentu.', expectedCount: 14, source: '7.3. Władza ustawodawcza 2026.pdf' },
+      { id: 4, label: 'Etap 4', title: 'Temat 7.2: Władza wykonawcza', desc: 'System prezydencki i parlamentarno-gabinetowy, rola Prezydenta RP, administracja publiczna, centralizacja i decentralizacja (samorząd).', expectedCount: 10, source: '7.2. Władza wykonawcza 2026.pdf' },
+      { id: 5, label: 'Etap 5', title: 'Temat 7.4: Władza sądownicza', desc: 'Wymiar sprawiedliwości, prawo do sądu, dwuinstancyjność, niezawisłość sędziowska, SN, sądy powszechne, szczególne, TK oraz Trybunał Stanu.', expectedCount: 15, source: '7.4. Władza sądownicza 2026.pdf' },
+      { id: 6, label: 'Etap 6', title: 'Temat 8: Konstytucyjne podstawy działalności gospodarczej', desc: 'Społeczna gospodarka rynkowa (art. 20), reglamentacja (art. 22), własność i wywłaszczenie, zrównoważony rozwój, praca i ustrój rolny.', expectedCount: 18, source: '8. Konstytucyjne podstawy działalności gospodarczej 2026.pdf' },
+      { id: 7, label: 'Etap 7', title: 'Temat 9: Działalność gospodarcza i przedsiębiorca', desc: 'Prawo przedsiębiorców, cechy DG, MŚP, przedsiębiorstwo i firma, JDG, spółki cywilne, osobowe i kapitałowe, działalność nieewidencjonowana i rolnicza.', expectedCount: 34, source: '9. Działalność gospodarcza i przedsiębiorca 2026.pdf' },
+      { id: 8, label: 'Etap 8', title: 'Pełny test mieszany: wszystkie pytania', desc: 'Dynamiczny sprawdzian przekrojowy obejmujący całą dostępną bazę pytań z przetasowaniem kolejności pytań oraz opcji A–D.', expectedCount: 156, source: 'Wszystkie aktywne tematy', isMixed: true }
+    ];
+
+    const AUDIT_DATA = {
+      coverage: [
+        { stage: 'Etap 1 — Temat 5', topic: 'Odpowiedzialność prawna', questions: 38, status: 'Pełne pokrycie slajdów i zagadnień (z wyj. zewn. ustawy w ćw. 6–7)', files: '5. Odpowiedzialność prawna 2026.pdf, Zagadnienia do opanowania (1).pdf, Ćwicz myślenie 5.pdf' },
+        { stage: 'Etap 2 — Temat 6', topic: 'Konstytucyjne zasady ustroju państwa', questions: 27, status: 'Pełne pokrycie 11 zasad i zagadnień', files: '6. Zasady ustroju 2026.pdf, Zagadnienia - Podstawowe zasady ustroju państwa 2026.pdf' },
+        { stage: 'Etap 3 — Temat 7.3', topic: 'Władza ustawodawcza', questions: 14, status: 'Pokrycie slajdów (z odnotowaną luką dot. inicjatywy i 3 czytań)', files: '7.3. Władza ustawodawcza 2026.pdf, Zagadnienia do opanowania 2026.pdf (cz. A)' },
+        { stage: 'Etap 4 — Temat 7.2', topic: 'Władza wykonawcza', questions: 10, status: 'Pełne pokrycie slajdów i zagadnień', files: '7.2. Władza wykonawcza 2026.pdf, Zagadnienia do opanowania 2026.pdf (cz. B)' },
+        { stage: 'Etap 5 — Temat 7.4', topic: 'Władza sądownicza', questions: 15, status: 'Pełne pokrycie slajdów i zagadnień', files: '7.4. Władza sądownicza 2026.pdf, Zagadnienia do opanowania 2026.pdf (cz. C)' },
+        { stage: 'Etap 6 — Temat 8', topic: 'Konstytucyjne podstawy działalności gospodarczej', questions: 18, status: 'Pełne pokrycie 42 slajdów (brak osobnej listy zagadnień)', files: '8. Konstytucyjne podstawy działalności gospodarczej 2026.pdf' },
+        { stage: 'Etap 7 — Temat 9', topic: 'Działalność gospodarcza i przedsiębiorca', questions: 34, status: 'Pełne pokrycie 69 slajdów i listy zagadnień', files: '9. Działalność gospodarcza i przedsiębiorca 2026.pdf, Zagadnienia do opanowania.pdf' }
+      ],
+      notes: [
+        'Brak surowych plików Paczki 1 w bieżącym kontekście (nie wygenerowano z pamięci pytań z Tematów 1–4: Podstawowe informacje o prawie, Akty/przepisy/normy/źródła prawa, Wykładnia prawa, Stosunki prawne). Plik „Ćwicz myślenie i kompetencje 4.pdf” jest widoczny, lecz wykład „4. Stosunki prawne 2026.pdf” nie jest dostępny w bieżącym oknie — nie dopisano odpowiedzi z pamięci.',
+        'Brak prezentacji „7.1.” (w wykładzie 6 zapowiedziano osobną prezentację o wyborach).',
+        'Brak list „Zagadnienia do opanowania” dla Tematu 8 (pokrycie zbudowano bezpośrednio ze wszystkich 42 slajdów prezentacji 8).',
+        'Luki w slajdach względem list zagadnień: w „7.3.” brak pełnej listy podmiotów z inicjatywą ustawodawczą (wymieniono tylko, że najczęściej składa ją Rada Ministrów) oraz brak opisu procedury trzech czytań (opisano tylko rolę komisji i plenum); w „5.” slajd 23 wymienia w tytule zasadę słuszności, której dalej nie opisano; w „5.” „Ćwicz myślenie 5” pyt. 6–7 odwołują się do zewnętrznej ustawy (sprzedaż alkoholu nieletnim), której nie ma w materiałach.',
+        'Rozbieżności wewnętrzne i redakcyjne: w „5.” slajd 36 upraszcza zasadę winy w prawie karnym („przestępstwa z winy umyślnej, wykroczenia także nieumyślnej”) — test trzyma się wykładu jako źródła głównego, zaznaczając to uproszczenie; w „5.” slajd 40–41 podaje karę pozbawienia wolności 1 mies.–15 lat oraz osobne 25 lat i dożywocie (zapis zgodny z wykładem); w „Zagadnienia (1).pdf” pyt. 14 i 18 powtarzają cel odpowiedzialności cywilnej; w „Ćwicz myślenie 5.pdf” błędny nagłówek „Stosunki prawne”; w „6.” okładka ma 2026, a slajd praw autorskich 2025; w „6.” test proporcjonalności składa się wyłącznie z 2 kroków (przydatność, konieczność); w „9.” slajd 7 wkleił indeks górny „art. 60¹ § 1 K.w.” jako „601 § 1”.'
+      ]
+    };
+
+    const BASE_QUESTIONS = [
+      // ================= ETAP 1: TEMAT 5 (38 pytań) =================
+      { id: 'T5-01', stage: 1, topic: 'Bezprawność i pojęcie odp.', src: '5, sl. 5–6', q: 'Czy zgodnie z wykładem ktoś może ponieść odpowiedzialność prawną za działanie, które nie było bezprawne?', opts: ['Nie, ponieważ bezprawność jest warunkiem koniecznym wszelkiej odpowiedzialności prawnej', 'Tak, wyłącznie w ramach odpowiedzialności cywilnej na zasadzie ryzyka', 'Tak, jeżeli działanie wywołało poważną szkodę majątkową u innej osoby', 'Tak, w przypadku decyzji administracyjnej wydanej z urzędu'], a: 0, exp: 'Bez naruszenia prawa (bezprawności) nie ma odpowiedzialności prawnej — jest to warunek konieczny jej ponoszenia.', rem: 'Bezprawność (stan sprzeczny z prawem) to konieczny warunek każdej odpowiedzialności prawnej.' },
+      { id: 'T5-02', stage: 1, topic: 'Delikt', src: '5, sl. 6', q: 'Jak prawnicy ogólnie nazywają każdy czyn bezprawny?', opts: ['Kontrakt', 'Delikt', 'Sankcja', 'Pozew'], a: 1, exp: 'Według wykładu każdy czyn bezprawny określa się ogólnie terminem „delikt” (łac. delictum — błąd, przewinienie).', rem: 'Delikt to ogólna nazwa każdego czynu bezprawnego.' },
+      { id: 'T5-03', stage: 1, topic: 'Podstawowe rodzaje odp.', src: '5, sl. 7', q: 'Który zestaw obejmuje wyłącznie trzy podstawowe rodzaje odpowiedzialności prawnej omówione na wykładzie?', opts: ['Cywilna, karna, administracyjna', 'Cywilna, pracownicza, dyscyplinarna', 'Karna, konstytucyjna, karno-skarbowa', 'Deliktowa, kontraktowa, administracyjna'], a: 0, exp: 'Trzy podstawowe rodzaje odpowiedzialności prawnej to: cywilna (szkody), karna (przestępstwa/wykroczenia) i administracyjna (obowiązki z prawa administracyjnego).', rem: 'Podstawowa triada to odpowiedzialność cywilna, karna i administracyjna.' },
+      { id: 'T5-04', stage: 1, topic: 'Zasada odpowiedzialności', src: '5, sl. 9–10', q: 'Czym jest zasada odpowiedzialności prawnej?', opts: ['Zestawem kar przewidzianych przez Kodeks karny', 'Metodą przypisania odpowiedzialności konkretnej osobie', 'Obowiązkiem naprawienia szkody przez Skarb Państwa', 'Stopniem społecznej szkodliwości czynu'], a: 1, exp: 'Zasada odpowiedzialności wskazuje, kto i dlaczego właśnie ta osoba odpowiada za bezprawny stan rzeczy; dwie podstawowe to zasada winy oraz odpowiedzialność niezależna od winy.', rem: 'Zasada odpowiedzialności odpowiada na pytanie: kto i dlaczego odpowiada prawnie.' },
+      { id: 'T5-05', stage: 1, topic: 'Wina umyślna', src: '5, sl. 13, 15', q: 'Sprawca poddusza ofiarę wyłącznie po to, by ją nastraszyć i wymusić pieniądze, lecz godzi się z możliwością jej śmierci, i ofiara umiera. Jaki to rodzaj winy?', opts: ['Wina nieumyślna z powodu niezachowania ostrożności', 'Wina umyślna w zamiarze bezpośrednim', 'Wina umyślna w zamiarze ewentualnym', 'Odpowiedzialność niezależna od winy'], a: 2, exp: 'Sprawca nie dążył wprost do zabójstwa, ale zdawał sobie sprawę z takiej możliwości i się na nią godził — to zamiar ewentualny.', rem: 'Zamiar ewentualny występuje, gdy sprawca godzi się na możliwość skutku bezprawnego.' },
+      { id: 'T5-06', stage: 1, topic: 'Wina nieumyślna', src: '5, sl. 14–15', q: 'Która sytuacja ilustruje winę nieumyślną?', opts: ['Celowe zniszczenie cudzego telefonu z zemsty', 'Przekroczenie prędkości w błędnym założeniu, że nic się nie stanie, prowadzące do kolizji', 'Dążenie do kradzieży pojazdu, wiedząc że jest nielegalna', 'Wymuszenie pieniędzy przy akceptacji ryzyka śmierci ofiary'], a: 1, exp: 'Działa z winy nieumyślnej ten, kto nie zdaje sobie sprawy (choć powinien) z bezprawności lub lekkomyślnie zakłada, że bezprawne działanie nie wywoła zakazanego skutku.', rem: 'Wina nieumyślna polega na braku należytej staranności lub lekkomyślności, bez intencji wyrządzenia zła.' },
+      { id: 'T5-07', stage: 1, topic: 'Brak świadomości bezprawności', src: '5, sl. 14–15; Ćw. 5', q: 'Osoba spala śmieci w piecu, nie wiedząc, że jest to zabronione przez prawo. Czy może ponieść odpowiedzialność prawną?', opts: ['Nie, bo nieświadomość prawa całkowicie wyłącza winę', 'Nie, ponieważ czyn nie wywołał szkody majątkowej', 'Tak, z winy nieumyślnej, ponieważ powinna zdawać sobie sprawę z bezprawności', 'Tak, wyłącznie z winy umyślnej w zamiarze ewentualnym'], a: 2, exp: 'Przykład z wykładu wskazuje wprost, że osoba nieświadoma zakazu palenia śmieci odpowiada z winy nieumyślnej za wykroczenie, bo nie zachowała należytej staranności.', rem: 'Nieznajomość bezprawności nie chroni — gdy powinno się o niej wiedzieć, przypisuje się winę nieumyślną.' },
+      { id: 'T5-08', stage: 1, topic: 'Odp. obiektywna', src: '5, sl. 16', q: 'W której z podstawowych gałęzi prawa w ogóle NIE występuje odpowiedzialność niezależna od winy (obiektywna, za sam skutek)?', opts: ['W prawie cywilnym', 'W prawie administracyjnym', 'W prawie karnym', 'W żadnej — występuje w każdej z nich'], a: 2, exp: 'Odpowiedzialność za sam skutek powstała w prawie cywilnym i występuje też w administracyjnym, natomiast w prawie karnym nie istnieje w ogóle.', rem: 'Odpowiedzialność karna nigdy nie jest odpowiedzialnością obiektywną.' },
+      { id: 'T5-09', stage: 1, topic: 'Cel odp. cywilnej', src: '5, sl. 18', q: 'Co jest głównym celem odpowiedzialności cywilnej?', opts: ['Ukaranie sprawcy i jego resocjalizacja', 'Materialne wynagrodzenie szkody lub krzywdy poszkodowanemu', 'Odstraszenie społeczeństwa przed naruszaniem umów', 'Wykazanie naruszenia przepisów administracyjnych'], a: 1, exp: 'Celem odpowiedzialności cywilnej jest materialne wynagrodzenie szkody lub krzywdy temu, kto ją poniósł, nie zaś ukaranie sprawcy.', rem: 'Odpowiedzialność cywilna naprawia szkodę lub krzywdę, a nie karze.' },
+      { id: 'T5-10', stage: 1, topic: 'Podmioty odp. cywilnej', src: '5, sl. 18', q: 'Kto może ponosić odpowiedzialność cywilną?', opts: ['Wyłącznie osoby fizyczne', 'Wyłącznie przedsiębiorcy wpisani do CEIDG lub KRS', 'Osoby fizyczne, osoby prawne oraz tzw. ułomne osoby prawne', 'Wyłącznie osoby fizyczne i organy administracji rządowej'], a: 2, exp: 'W przeciwieństwie do odpowiedzialności karnej (co do zasady tylko osoby fizyczne), cywilną ponoszą osoby fizyczne, prawne i ułomne osoby prawne.', rem: 'Podmiotem odpowiedzialności cywilnej może być każdy rodzaj podmiotu prawa.' },
+      { id: 'T5-11', stage: 1, topic: 'Kontraktowa vs deliktowa', src: '5, sl. 20–21', q: 'Firma dostarcza zamówiony towar gorszej jakości niż uzgodniono w umowie sprzedaży, wyrządzając kupującemu szkodę. Jaka to odpowiedzialność?', opts: ['Deliktowa (art. 415 K.c.)', 'Kontraktowa (art. 471 K.c.) za nienależyte wykonanie umowy', 'Administracyjna za delikt jakościowy', 'Karna za niewykonanie zobowiązania'], a: 1, exp: 'Art. 471 K.c. dotyczy odpowiedzialności kontraktowej za szkodę wynikłą z niewykonania lub nienależytego wykonania umowy (np. gorszej jakości niż umówiona).', rem: 'Naruszenie umowy = odp. kontraktowa (art. 471 K.c.); szkoda poza umową = odp. deliktowa (art. 415 K.c.).' },
+      { id: 'T5-12', stage: 1, topic: 'Odp. deliktowa', src: '5, sl. 21', q: 'Które zdarzenie stanowi przykład odpowiedzialności deliktowej na podstawie art. 415 K.c.?', opts: ['Opóźnienie w wykonaniu umowy o dzieło', 'Publiczne udostępnienie kopii cudzego utworu ograniczające zarobek z praw autorskich', 'Dostarczenie mniejszej liczby towarów niż przewidywał kontrakt', 'Złamanie warunków koncesji na sprzedaż paliw'], a: 1, exp: 'Odpowiedzialność deliktowa dotyczy wyrządzenia szkody z własnej winy w inny sposób niż przez naruszenie umowy, np. zniszczenia rzeczy lub naruszenia praw autorskich.', rem: 'Delikt cywilny to zawinione wyrządzenie szkody poza stosunkiem umownym.' },
+      { id: 'T5-13', stage: 1, topic: 'Wpływ rodzaju winy w cywilnej', src: '5, sl. 22', q: 'Chuligan złośliwie niszczy jeden mebel ogrodowy, a cofający kierowca przez nieuwagę identyczny drugi mebel. Jak ma się wysokość odszkodowania w obu sprawach?', opts: ['Chuligan zapłaci znacznie więcej ze względu na winę umyślną', 'Kierowca nie zapłaci nic, bo działał nieumyślnie', 'Obaj zapłacą tyle samo, bo rodzaj i stopień winy nie wpływają na wysokość odszkodowania', 'Sąd obniży odszkodowanie kierowcy dokładnie o 50%'], a: 2, exp: 'W prawie cywilnym rodzaj winy (umyślna/nieumyślna) ani jej stopień nie mają znaczenia ani dla faktu odpowiedzialności, ani dla wysokości odszkodowania.', rem: 'W odpowiedzialności cywilnej liczy się wartość szkody, nie stopień złośliwości sprawcy.' },
+      { id: 'T5-14', stage: 1, topic: 'Brak punitive damages', src: '5, sl. 29', q: 'Czy w polskim prawie cywilnym występuje instytucja odszkodowania karnego (ang. punitive damages) znana z USA?', opts: ['Tak, wobec przedsiębiorców rażąco łamiących prawa konsumentów', 'Tak, lecz wyłącznie przy szkodzie na osobie', 'Nie, ponieważ w Europie od karania jest wyłącznie prawo karne', 'Nie, chyba że strony zapiszą ją w umowie sprzedaży'], a: 2, exp: 'W Polsce i całej kontynentalnej Europie nie ma odszkodowania karnego — odszkodowanie nie może wykraczać poza wyrównanie szkody i utraconych korzyści.', rem: 'Polskie prawo cywilne nie zna odszkodowania karnego (punitive damages).' },
+      { id: 'T5-15', stage: 1, topic: 'Zasada ryzyka (art. 433)', src: '5, sl. 23–24', q: 'Na jakiej podstawie i zasadzie odpowiada najemca mieszkania, z którego balkonu spadła doniczka na zaparkowany samochód?', opts: ['Na zasadzie winy kontraktowej (art. 471 K.c.)', 'Na zasadzie ryzyka za zajmowanie pomieszczenia (art. 433 K.c.)', 'Na zasadzie winy nieumyślnej deliktowej (art. 415 K.c.)', 'Tylko gdy doniczka spadła wskutek jego umyślnego działania'], a: 1, exp: 'Art. 433 K.c. nakłada odpowiedzialność na zasadzie ryzyka na zajmującego pomieszczenie za szkodę wyrządzoną wyrzuceniem, wylaniem lub spadnięciem przedmiotu.', rem: 'Art. 433 K.c. to przykład odpowiedzialności na zasadzie ryzyka (za zajmowanie pomieszczenia).' },
+      { id: 'T5-16', stage: 1, topic: 'Siła wyższa', src: '5, sl. 24', q: 'Które ze zdarzeń może zostać uznane za siłę wyższą wyłączającą odpowiedzialność na zasadzie ryzyka?', opts: ['Ulewny deszcz', 'Silny jesienny wiatr', 'Mróz w styczniu', 'Trzęsienie ziemi albo huragan'], a: 3, exp: 'Siła wyższa to okoliczności nieprzewidywalne, nadzwyczajne i niezależne (np. huragan, trzęsienie ziemi, powódź). Zwykłe zjawiska przyrody jak deszcz, mróz czy silny wiatr nią nie są.', rem: 'Siła wyższa musi być nadzwyczajna, nieprzewidywalna i niemożliwa do uniknięcia mimo staranności.' },
+      { id: 'T5-17', stage: 1, topic: 'Przedsiębiorstwo wprawiane w ruch siłami przyrody', src: '5, sl. 25', q: 'Na mocy art. 435 § 1 K.c. prowadzący fabrykę wprawianą w ruch za pomocą elektryczności lub gazu NIE odpowie za szkodę wyrządzoną jej ruchem, jeżeli szkoda nastąpiła:', opts: ['Mimo pełnego przestrzegania instrukcji obsługi przez załogę', 'Bez jakiejkolwiek winy właściciela zakładu', 'Wskutek siły wyższej albo wyłącznie z winy poszkodowanego lub osoby trzeciej, za którą nie odpowiada', 'Po godzinach pracy administracji fabryki'], a: 2, exp: 'To odpowiedzialność na zasadzie ryzyka — zwalniają z niej jedynie siła wyższa, wyłączna wina poszkodowanego lub osoby trzeciej, za którą prowadzący zakład nie odpowiada.', rem: 'Przy art. 435 K.c. brak winy nie zwalnia z odpowiedzialności; zwalnia tylko przesłanka egzoneracyjna.' },
+      { id: 'T5-18', stage: 1, topic: 'Sposoby naprawienia szkody', src: '5, sl. 26', q: 'Kto wybiera między przywróceniem stanu poprzedniego a odszkodowaniem (art. 363 K.c.) i kiedy wybór ten jest ograniczony?', opts: ['Wybiera sprawca; ograniczenie dotyczy szkód poniżej 500 zł', 'Wybiera sąd; przywrócenie stanu poprzedniego jest obowiązkowe przy umowach', 'Wybiera poszkodowany; gdy przywrócenie jest niemożliwe lub skrajnie trudne (np. dzieło sztuki), należy się tylko odszkodowanie', 'Wybiera poszkodowany wyłącznie przy odpowiedzialności kontraktowej'], a: 2, exp: 'Zarówno przy odp. kontraktowej, jak i deliktowej wybiera poszkodowany, ale gdy przywrócenie jest niemożliwe lub skrajnie trudne (np. zniszczenie oryginału dzieła sztuki), przysługuje tylko odszkodowanie.', rem: 'Poszkodowany wybiera formę naprawienia szkody, chyba że przywrócenie stanu poprzedniego jest niemożliwe lub skrajnie trudne.' },
+      { id: 'T5-19', stage: 1, topic: 'Wysokość odszkodowania', src: '5, sl. 27', q: 'Jakie dwa elementy łącznie składają się na wysokość odszkodowania?', opts: ['Bezpośrednia strata majątkowa i zadośćuczynienie', 'Bezpośrednia strata majątkowa i utracone korzyści', 'Utracone korzyści i nawiązka karna', 'Wartość rzeczy i kara za zwłokę'], a: 1, exp: 'Wysokość odszkodowania obejmuje bezpośrednią stratę majątkową (np. wartość zniszczonego skutera) oraz udowodnione, realne utracone korzyści powiązane związkiem przyczynowym.', rem: 'Odszkodowanie = bezpośrednia strata majątkowa + realne utracone korzyści.' },
+      { id: 'T5-20', stage: 1, topic: 'Przyczynienie się poszkodowanego', src: '5, sl. 28', q: 'Rowerzysta jadący nieprzepisowo jezdnią na hulajnodze zderza się z nieostrożnym kierowcą samochodu. Co z reguły robi sąd z odszkodowaniem?', opts: ['Oddala powództwo w całości, redukując je do zera', 'Zasądza 100% odszkodowania, ignorując błąd poszkodowanego', 'Obniża odszkodowanie proporcjonalnie do stopnia przyczynienia się (z reguły nie do zera)', 'Przekazuje sprawę prokuraturze zamiast zasądzać pieniądze'], a: 2, exp: 'Gdy poszkodowany jest częściowo sam sprawcą szkody (przyczynił się do niej), sądy obniżają odszkodowanie proporcjonalnie, z reguły nie do zera (np. o 25%, 50% lub 75%).', rem: 'Przyczynienie się poszkodowanego obniża odszkodowanie proporcjonalnie do jego winy.' },
+      { id: 'T5-21', stage: 1, topic: 'Krzywda i zadośćuczynienie', src: '5, sl. 30', q: 'Czym różni się zadośćuczynienie od odszkodowania?', opts: ['Zadośćuczynienie to pieniężne wynagrodzenie krzywdy (niemajątkowej dolegliwości), np. za naruszenie dóbr osobistych', 'Zadośćuczynienie przysługuje tylko przedsiębiorcom za utracone zyski', 'Zadośćuczynienie zawsze zastępuje odszkodowanie za koszty leczenia', 'Zadośćuczynienie orzeka sąd karny na rzecz Skarbu Państwa'], a: 0, exp: 'Zadośćuczynienie wynagradza krzywdę (cierpienie psychiczne, naruszenie dóbr osobistych jak wizerunek czy prywatność) i może przysługiwać obok odszkodowania za koszty leczenia.', rem: 'Odszkodowanie pokrywa szkodę majątkową, a zadośćuczynienie wynagradza krzywdę niemajątkową.' },
+      { id: 'T5-22', stage: 1, topic: 'Dochodzenie zadośćuczynienia przez rodzinę', src: '5, sl. 30', q: 'Kto może dochodzić zadośćuczynienia w razie śmierci poszkodowanego wskutek szkody na ciele lub zdrowiu?', opts: ['Nikt — roszczenie zawsze wygasa ze śmiercią', 'Członkowie rodziny osoby zmarłej za krzywdę doznaną w związku z tą śmiercią', 'Wyłącznie prokurator z urzędu', 'Wyłącznie pracodawca zmarłego'], a: 1, exp: 'Co do zasady zadośćuczynienia dochodzi sam pokrzywdzony, lecz w razie jego śmierci na skutek szkody na ciele lub zdrowiu mogą go dochodzić członkowie rodziny.', rem: 'W razie śmierci ofiary członkowie rodziny mogą dochodzić zadośćuczynienia za własną krzywdę.' },
+      { id: 'T5-23', stage: 1, topic: 'Terminologia procesu cywilnego', src: '5, sl. 31–32', q: 'W procesie o zapłatę odszkodowania przed sądem powszechnym osoba wnosząca pozew oraz osoba, przeciwko której go skierowano, to:', opts: ['Oskarżyciel i oskarżony', 'Pokrzywdzony i podejrzany', 'Powód i pozwany', 'Skarżący i sprawca'], a: 2, exp: 'Pojęcia „pozew”, „powód” i „pozwany” występują wyłącznie w sprawach cywilnych — używanie ich w odniesieniu do spraw karnych to rażący błąd.', rem: 'Powód i pozwany występują wyłącznie w postępowaniu cywilnym.' },
+      { id: 'T5-24', stage: 1, topic: 'Ciężar dowodu w cywilnej', src: '5, sl. 33', q: 'Jak rozkłada się ciężar dowodu w kwestii winy pozwanego przy odpowiedzialności deliktowej i kontraktowej?', opts: ['W obu przypadkach powód musi udowodnić winę pozwanego', 'W deliktowej powód udowadnia winę pozwanego, a w kontraktowej pozwany musi wykazać, że nie ponosi winy', 'W deliktowej pozwany udowadnia brak winy, a w kontraktowej powód udowadnia winę', 'W obu przypadkach sąd sam z urzędu bada winę'], a: 1, exp: 'Według wykładu w deliktowej to powód wykazuje winę (wystarczy nieumyślna), zaś w kontraktowej to pozwany, który nie wykonał umowy, musi się wytłumaczyć z braku winy.', rem: 'Deliktowa: powód wykazuje winę; kontraktowa: pozwany wykazuje brak winy.' },
+      { id: 'T5-25', stage: 1, topic: 'Cele odp. karnej', src: '5, sl. 35', q: 'Który element NIE należy do celów odpowiedzialności karnej?', opts: ['Sprawiedliwa odpłata (ukaranie sprawcy)', 'Prewencja ogólna', 'Prewencja szczególna', 'Naprawienie szkody majątkowej poszkodowanego'], a: 3, exp: 'Cele odpowiedzialności karnej to sprawiedliwa odpłata, prewencja ogólna (odstraszenie wszystkich) i prewencja szczególna (odstraszenie sprawcy) — nie naprawa szkody.', rem: 'Prewencja ogólna odstrasza wszystkich, szczególna — samego sprawcę; naprawa szkody to domena prawa cywilnego.' },
+      { id: 'T5-26', stage: 1, topic: 'Zasada winy w prawie karnym', src: '5, sl. 36', q: 'Jak prezentacja charakteryzuje rolę winy i krąg podmiotów w odpowiedzialności karnej?', opts: ['Odpowiedzialność karna dotyczy osób fizycznych i prawnych na zasadzie ryzyka', 'Dotyczy co do zasady osób fizycznych i zawsze opiera się na winie (wg slajdu: umyślnej dla przestępstw, a dla wykroczeń także nieumyślnej)', 'Dotyczy osób fizycznych, ale stopień winy nie wpływa na wysokość kary', 'Jest dochodzona wyłącznie na wniosek pokrzywdzonego'], a: 1, exp: 'Slajd 36 wskazuje, że odp. karną ponoszą co do zasady wyłącznie osoby fizyczne, zawsze na zasadzie winy (wg sformułowania slajdu: umyślnej dla przestępstw, także nieumyślnej dla wykroczeń), a rodzaj/stopień winy ma duże znaczenie dla kary.', rem: 'W prawie karnym wina decyduje o odpowiedzialności i karze; ściganie odbywa się co do zasady z urzędu.' },
+      { id: 'T5-27', stage: 1, topic: 'Przestępstwo vs wykroczenie', src: '5, sl. 37, 40, 43', q: 'Czym różni się przestępstwo od wykroczenia w świetle wykładu?', opts: ['Tylko przestępstwo jest czynem społecznie szkodliwym', 'Przestępstwo jest społecznie szkodliwe w stopniu większym niż znikomy, a wykroczenie choćby w znikomym', 'Wykroczenia nie muszą być określone w ustawie', 'Przestępstwo może być popełnione wyłącznie przez osobę prawną'], a: 1, exp: 'Oba są czynami społecznie szkodliwymi zabronionymi przez ustawę, lecz przestępstwa cechuje wyższy stopień społecznej szkodliwości (większy niż znikomy) i dużo surowsze kary.', rem: 'Przestępstwo > znikoma szkodliwość; wykroczenie — choćby znikoma szkodliwość społeczna.' },
+      { id: 'T5-28', stage: 1, topic: 'Budowa przepisów karnych', src: '5, sl. 38–39', q: 'Z jakich dwóch elementów zawsze składa się przepis ustanawiający przestępstwo albo wykroczenie (np. art. 160 § 1 K.k. lub art. 125 K.w.)?', opts: ['Hipotezy i klauzuli generalnej', 'Znamion czynu zabronionego oraz grożącej za niego kary', 'Zasady ogólnej i wyjątku administracyjnego', 'Opisu szkody i sposobu jej wyceny'], a: 1, exp: 'Przepisy karne zawierają znamiona czynu zabronionego i karę; odczytuje się z nich zakaz zachowania oraz nakaz skierowany do państwa, by sprawcę ukarać.', rem: 'Przepis karny = znamiona czynu + kara (zakaz dla ludzi + nakaz ukarania dla państwa).' },
+      { id: 'T5-29', stage: 1, topic: 'Grzywna w stawkach dziennych', src: '5, sl. 40–41', q: 'Dwie osoby — zamożna i niezamożna — popełniają identyczne przestępstwo w takich samych warunkach i dostają grzywnę. Jak wymierzy ją sąd (art. 33 K.k.)?', opts: ['Obie zapłacą dokładnie tę samą kwotę w złotych', 'Obie dostaną tę samą liczbę stawek dziennych, ale zamożna wyższą wysokość jednej stawki', 'Niezamożna dostanie więcej stawek dziennych, lecz niższą stawkę', 'Grzywnę za przestępstwa wymierza się wyłącznie ryczałtem od 20 do 5000 zł'], a: 1, exp: 'Liczba stawek (10–540) zależy od naganności czynu, a wysokość jednej stawki (10–2000 zł) m.in. od dochodów sprawcy i jego warunków rodzinnych.', rem: 'Stawki dzienne wyrównują dolegliwość: liczba = waga czynu, kwota stawki = zamożność.' },
+      { id: 'T5-30', stage: 1, topic: 'Kary za przestępstwa vs wykroczenia', src: '5, sl. 40–41, 43', q: 'Które zestawienie prawidłowo porównuje wymiar kar izolacyjnych i ograniczenia wolności?', opts: ['Pozbawienie wolności: 5–30 dni; areszt: 1 mies.–15 lat', 'Areszt za wykroczenie: 5–30 dni; ograniczenie wolności za wykroczenie: sztywno 1 miesiąc', 'Ograniczenie wolności za przestępstwo: sztywno 1 miesiąc', 'Nagana grozi zarówno za wykroczenia, jak i za najlżejsze przestępstwa'], a: 1, exp: 'Za wykroczenia grożą: areszt (5–30 dni), ograniczenie wolności (sztywno 1 mies.), grzywna z K.w. (20–5000 zł) i nagana. Za przestępstwa (sl. 40–41): grzywna w stawkach, ograniczenie (1 mies.–2 lata), pozbawienie wolności (1 mies.–15 lat) oraz osobne: 25 lat i dożywocie.', rem: 'Najsurowszy areszt (30 dni) jest łagodniejszy niż najłagodniejsze pozbawienie wolności (1 miesiąc).' },
+      { id: 'T5-31', stage: 1, topic: 'Środki karne i zatarcie', src: '5, sl. 42, 44', q: 'Które stwierdzenie o środkach karnych i statusie osoby karanej jest prawdziwe?', opts: ['Środki karne (np. zakaz prowadzenia pojazdów) można orzekać tylko za przestępstwa', 'Ukaranie za wykroczenie powoduje wpis skutkujący statusem karalności', 'Środki karne można orzekać zarówno za przestępstwa, jak i wykroczenia; skazanie za przestępstwo zaciera się co do zasady po 10 latach od wykonania kary', 'Zatarcie skazania następuje natychmiast po zapłacie grzywny'], a: 2, exp: 'Środki karne (dawniej kary dodatkowe) występują przy przestępstwach i wykroczeniach, lecz status karalności (KRK, zakaz zawodów) nabywa się tylko za przestępstwo — zatarcie co do zasady po 10 latach od wykonania kary.', rem: 'Status karalności dotyczy wyłącznie prawomocnego skazania za przestępstwo, nie za wykroczenie.' },
+      { id: 'T5-32', stage: 1, topic: 'Postępowanie karne i terminologia', src: '5, sl. 46–47', q: 'Która informacja o postępowaniu w sprawach przestępstw i wykroczeń jest prawidłowa?', opts: ['Za lekkie przestępstwa policja może ukarać sprawcę mandatem', 'O karze ograniczenia wolności za wykroczenie może orzec organ policji w mandacie', 'W sprawach karnych przed skierowaniem do sądu osoba ma status podejrzanego, a po skierowaniu — oskarżonego; za przestępstwo nigdy nie karze się mandatem', 'Zniesławienie ścigane jest wyłącznie z urzędu'], a: 2, exp: 'Mandat możliwy jest tylko dla grzywny za wykroczenie. Przed sądem: podejrzany (post. przygotowawcze) → oskarżony → skazany → osadzony (w więzieniu); zniesławienie/zniewaga to oskarżenie prywatne.', rem: 'Mandat = wyłącznie grzywna za wykroczenie; przed sądem podejrzany staje się oskarżonym.' },
+      { id: 'T5-33', stage: 1, topic: 'Odp. karno-skarbowa', src: '5, sl. 48', q: 'Jakiej dziedziny dotyczy ustawa z 10 września 1999 r. — Kodeks karny skarbowy (K.k.s.)?', opts: ['Odpowiedzialności przedsiębiorców przed Prezesem UOKiK', 'Naruszeń obowiązków z prawa podatkowego (np. ukrywanie dochodów, nierzetelne księgi)', 'Naruszeń regulaminu studiów i etyki sędziowskiej', 'Naruszeń umów cywilnoprawnych w obrocie gospodarczym'], a: 1, exp: 'K.k.s. normuje przestępstwa i wykroczenia skarbowe związane z prawem podatkowym (np. niepłacenie podatków, podawanie nieprawdy organom podatkowym, nierzetelne księgi).', rem: 'K.k.s. to pokrewna karnej odpowiedzialność za naruszenia prawa podatkowego.' },
+      { id: 'T5-34', stage: 1, topic: 'Zasada odp. administracyjnej', src: '5, sl. 50', q: 'Czym charakteryzuje się odpowiedzialność administracyjna?', opts: ['Jest skodyfikowana w jednym Kodeksie sankcji administracyjnych', 'Ponoszą ją wyłącznie osoby fizyczne i tylko z winy umyślnej', 'Tradycyjnie ponoszono ją za sam skutek (niezależnie od winy), dochodzona jest z urzędu, a ponoszą ją osoby fizyczne, prawne i ułomne', 'Nie wymaga naruszenia normy prawa publicznego'], a: 2, exp: 'Odpowiedzialność za delikt administracyjny nie ma jednego kodeksu, tradycyjnie jest obiektywna (choć dąży się do winy przy karach pieniężnych), dochodzona z urzędu w drodze decyzji administracyjnych.', rem: 'Delikty administracyjne nie mają kodeksu; tradycyjnie odpowiadano za sam skutek.' },
+      { id: 'T5-35', stage: 1, topic: 'Sankcje administracyjne', src: '5, sl. 51–54', q: 'Który przykład ilustruje sankcję egzekucyjną (a nie karną pieniężną ani cofnięcie uprawnień)?', opts: ['Kara pieniężna nałożona przez Prezesa UOKiK', 'Cofnięcie licencji taksówkarskiej lub pozwolenia na broń', 'Przymusowe wykonanie nakazu rozbiórki samowoli budowlanej albo ściągnięcie nieuiszczonej opłaty publicznej', 'Mandat wystawiony przez policjanta za przekroczenie prędkości'], a: 2, exp: 'Sankcja egzekucyjna zmierza do wykonania zaniedbanego obowiązku (opłata, rozbiórka), natomiast kary pieniężne i cofnięcie uprawnień mają charakter sankcji innych niż egzekucyjne (represyjny i prewencyjny).', rem: 'Sankcja egzekucyjna wymusza wykonanie obowiązku; inne sankcje karzą i prewencyjnie odstraszają.' },
+      { id: 'T5-36', stage: 1, topic: 'Tok post. administracyjnego', src: '5, sl. 55', q: 'Jaka droga odwoławcza z reguły przysługuje w sprawach sankcji administracyjnych?', opts: ['Jednoinstancyjna decyzja bez prawa do sądu', 'Pozew cywilny bezpośrednio przeciwko urzędnikowi', 'Dwuinstancyjne postępowanie administracyjne (odwołanie do organu II instancji), a następnie skarga do sądu (najczęściej administracyjnego)', 'Wyłącznie wniosek do Trybunału Konstytucyjnego'], a: 2, exp: 'Organ I instancji wydaje decyzję, przysługuje odwołanie do organu II instancji, a od decyzji II instancji — skarga do sądu (najczęściej administracyjnego, rzadziej powszechnego).', rem: 'Administracja: I instancja → odwołanie (II instancja) → skarga do sądu.' },
+      { id: 'T5-37', stage: 1, topic: 'Zbieg odpowiedzialności', src: '5, sl. 58–59', q: 'Ktoś dla zabawy niszczy cudzą rzecz przy użyciu legalnie posiadanej broni palnej. Jakie odpowiedzialności się tu zbiegają?', opts: ['Wyłącznie karna, bo pochłania cywilną i administracyjną', 'Cywilna (art. 415 K.c.), karna (art. 288 K.k.) oraz administracyjna (naruszenie warunków pozwolenia z u.b.a. z 1999 r.)', 'Cywilna kontraktowa i dyscyplinarna', 'Karno-skarbowa i konstytucyjna'], a: 1, exp: 'Jeden czyn narusza jednocześnie kilka norm z różnych gałęzi prawa, powodując zbieg odpowiedzialności cywilnej, karnej i administracyjnej.', rem: 'Zbieg odpowiedzialności = jeden czyn wywołuje jednocześnie kilka rodzajów odpowiedzialności.' },
+      { id: 'T5-38', stage: 1, topic: 'Inne rodzaje odp.', src: '5, sl. 61', q: 'Które przyporządkowanie innych rodzajów odpowiedzialności prawnej jest w pełni poprawne?', opts: ['Pracownicza — pokrewna karnej, orzeka Trybunał Stanu', 'Dyscyplinarna — dotyczy m.in. sędziów, nauczycieli akademickich i studentów (np. skreślenie z listy), pokrewna karnej', 'Konstytucyjna — dotyczy wszystkich urzędników gminnych, orzekają sądy pracy', 'Dyscyplinarna — dotyczy relacji pracownika prywatnej firmy z pracodawcą'], a: 1, exp: 'Pracownicza (Kodeks pracy, sądy pracy) jest pokrewna cywilnej; dyscyplinarna (sędziowie, urzędnicy rządowi, nauczyciele akad., studenci) — karnej; konstytucyjna (najważniejsze osoby w państwie) — orzeka Trybunał Stanu.', rem: 'Pracownicza ~ cywilna; dyscyplinarna ~ karna (sektory publiczne); konstytucyjna = Trybunał Stanu.' },
+
+      // ================= ETAP 2: TEMAT 6 (27 pytań) =================
+      { id: 'T6-01', stage: 2, topic: 'Demokracja vs niedemokracja', src: '6, sl. 5–6', q: 'Czym różni się pozycja człowieka w państwie demokratycznym od pozycji w państwie niedemokratycznym?', opts: ['W demokracji człowiek ma roszczenia z tytułu niezbywalnych praw; w niedemokracji jest poddanym zależnym od łaski rządzących', 'W demokracji prawa można sprzedać; w niedemokracji są niezbywalne', 'W demokracji państwo istnieje ponad człowiekiem dla utrzymania władzy', 'W niedemokracji sąd musi uwzględnić każde roszczenie obywatela wobec rządu'], a: 0, exp: 'W demokracji państwo istnieje dla człowieka, a niezbywalnych praw (których nie można się zrzec ani sprzedać) dochodzi się roszczeniami przed sądem; w niedemokracji poddany może tylko błagać o łaskę.', rem: 'Obywatel ma roszczenia przed sądem; poddany jest zdany na łaskę władzy.' },
+      { id: 'T6-02', stage: 2, topic: 'Państwo prawne a demokratyczne', src: '6, sl. 9–11', q: 'Z jakiego artykułu Konstytucji wynika zasada demokratycznego państwa prawnego i co oznacza przymiotnik „demokratyczne”?', opts: ['Art. 7; oznacza wyłącznie istnienie sądów', 'Art. 2; oznacza gwarancję przestrzegania wartości demokratycznych, organizacji władzy i ochrony przed nadmiernym ograniczaniem wolności', 'Art. 4; oznacza, że każdą ustawę przyjmuje się w referendum', 'Art. 32; oznacza jednakowe dochody wszystkich mieszkańców'], a: 1, exp: 'Art. 2 Konstytucji ma dwa człony: państwo prawne (praworządność) oraz demokratyczne (wartości demokratyczne i ochrona praw/wolności przed nadmierną ingerencją).', rem: 'Art. 2 Konstytucji = państwo prawne (praworządność) + wartości demokratyczne.' },
+      { id: 'T6-03', stage: 2, topic: 'Zasada praworządności', src: '6, sl. 12–13', q: 'Co musi stanowić podstawę prawną działania organu władzy publicznej oddziałującego na człowieka (art. 7 Konstytucji)?', opts: ['Dowolne polecenie przełożonego lub regulamin wewnętrzny', 'Konkretny, powszechnie obowiązujący przepis prawa dający wyraźną podstawę', 'Ogólna zasada wolności człowieka z art. 31', 'Przekonanie urzędnika o interesie społecznym'], a: 1, exp: 'Zgodnie z art. 7 organy działają na podstawie i w granicach prawa — podstawa musi wynikać dosłownie (literalnie) z przepisu prawa powszechnie obowiązującego.', rem: 'Organ nie może działać bez wyraźnej podstawy w prawie powszechnie obowiązującym.' },
+      { id: 'T6-04', stage: 2, topic: 'Prawne granice działania', src: '6, sl. 14–16', q: 'Ustawa śmieciowa (art. 9x i 9zb) daje wójtowi widełki kary 10 000–50 000 zł. Gdzie należy szukać granic jego swobody przy wyborze konkretnej kwoty?', opts: ['Wyłącznie w tej samej ustawie o utrzymaniu czystości', 'Nie ma żadnych granic — wójt może wybrać dowolną kwotę z przedziału', 'W normach całego systemu prawnego z Konstytucją na czele (proporcjonalność, równe traktowanie, ochrona zaufania)', 'Wyłącznie w statucie gminy uchwalanym przez radnych'], a: 2, exp: 'Granic swobody organu szuka się w całym systemie prawnym, w tym codziennie działających normach Konstytucji: proporcjonalności, równym traktowaniu i ochronie zaufania.', rem: 'Normy konstytucyjne codziennie wyznaczają granice stosowania ustaw przez organy.' },
+      { id: 'T6-05', stage: 2, topic: 'Praworządność vs wolność', src: '6, sl. 17–21', q: 'Do kogo adresowana jest zasada praworządności i na czym polega kontrast względem zasady wolności człowieka?', opts: ['Praworządność dotyczy ludzi, a wolność organów państwa', 'Obie zasady dotyczą w równym stopniu organów i obywateli', 'Praworządność dotyczy wyłącznie organów (wolno im tylko to, co prawo wyraźnie dopuszcza), a wolność ludzi (wolno im wszystko, co nie jest zabronione)', 'Ludzie muszą mieć konkretną podstawę prawną do podejmowania codziennych działań'], a: 2, exp: 'W demokracji sytuacja jest dokładnie odwrotna: organy potrzebują podstawy prawnej, natomiast ludzie są beneficjentami wolności (art. 31 ust. 1–2) i nie potrzebują podstawy do działania.', rem: 'Organ: wolno tylko to, na co prawo pozwala. Człowiek: wolno wszystko, czego prawo nie zabrania.' },
+      { id: 'T6-06', stage: 2, topic: 'Art. 31 ust. 3', src: '6, sl. 17–18', q: 'W jakiej formie mogą być ustanawiane ograniczenia korzystania z konstytucyjnych wolności i praw człowieka?', opts: ['W drodze zarządzenia ministra', 'W drodze uchwały rady gminy', 'Tylko w ustawie i gdy są konieczne w demokratycznym państwie (bez naruszania istoty wolności i praw)', 'W dowolnym akcie normatywnym przyjętym przez rząd'], a: 2, exp: 'Art. 31 ust. 3 wymaga formy ustawy, przesłanek konieczności (bezpieczeństwo, porządek, środowisko, zdrowie, moralność, wolności/prawa innych) oraz zakazuje naruszać istotę wolności i praw.', rem: 'Ograniczenie wolności wymaga ustawy, celu z art. 31 ust. 3 i zachowania jej istoty.' },
+      { id: 'T6-07', stage: 2, topic: 'Godność człowieka', src: '6, sl. 22', q: 'Co według art. 30 Konstytucji stanowi źródło wolności i praw człowieka i obywatela?', opts: ['Uznaniowa decyzja większości parlamentarnej', 'Przyrodzona i niezbywalna godność człowieka', 'Posiadanie obywatelstwa polskiego', 'Aktywność w społeczeństwie obywatelskim'], a: 1, exp: 'Prawa i wolności przysługują nie z łaski państwa, lecz ze względu na przyrodzoną, niezbywalną i nienaruszalną godność każdego człowieka.', rem: 'Godność człowieka (art. 30) jest nienaruszalna i stanowi źródło wszelkich praw i wolności.' },
+      { id: 'T6-08', stage: 2, topic: 'Prawa człowieka vs obywatela', src: '6, sl. 23', q: 'Które z wymienionych praw przysługuje w Polsce wyłącznie obywatelom (prawo obywatelskie), a nie każdemu człowiekowi?', opts: ['Prawo do sądu', 'Prawo do prywatności', 'Prawo wyborcze i prawo do służby publicznej', 'Wolność słowa i wyznania'], a: 2, exp: 'Prawa człowieka (życie, wolność, prywatność, sąd, słowo, wyznanie, zrzeszanie) przysługują każdemu; prawa wyborcze i dostęp do służby publicznej tylko obywatelom.', rem: 'Obywatelstwo warunkuje m.in. prawo wyborcze i dostęp do służby publicznej.' },
+      { id: 'T6-09', stage: 2, topic: 'Nabywanie obywatelstwa', src: '6, sl. 23', q: 'Kto może nadać polskie obywatelstwo w zasadzie bez większych ograniczeń (np. sportowcom), w odróżnieniu od procedury wymagającej dłuższego zamieszkania?', opts: ['Wojewoda', 'Minister Spraw Wewnętrznych', 'Prezydent RP', 'Prezes Rady Ministrów'], a: 2, exp: 'Z reguły obywatelstwo nabywa się przez urodzenie z rodziców-obywateli; po dłuższym pobycie w procedurze prowadzonej przez wojewodę; a nadaje je swobodnie Prezydent RP.', rem: 'Wojewoda prowadzi procedurę po spełnieniu warunków; Prezydent nadaje obywatelstwo swobodnie.' },
+      { id: 'T6-10', stage: 2, topic: 'Istota proporcjonalności', src: '6, sl. 24–25', q: 'Jakie dwa kryteria obejmuje łącznie test proporcjonalności przedstawiony na wykładzie?', opts: ['Legalność i skuteczność', 'Przydatność i konieczność', 'Równość i przewidywalność', 'Celowość i oszczędność budżetu'], a: 1, exp: 'Według wykładu środek państwa przechodzi test proporcjonalności, gdy jest łącznie przydatny (przyczynia się do celu) i konieczny (najmniej uciążliwy spośród przydatnych).', rem: 'Test proporcjonalności (wg slajdów): 1) przydatność + 2) konieczność.' },
+      { id: 'T6-11', stage: 2, topic: 'Przydatność (prohibicja)', src: '6, sl. 26', q: 'Jakiego kryterium testu proporcjonalności dotyczy przykład fiaska prohibicji alkoholowej w USA (1920–1933)?', opts: ['Oceny konieczności', 'Oceny przydatności', 'Zasady ochrony zaufania', 'Zasady równego traktowania'], a: 1, exp: 'Prohibicja miała zwalczyć pijaństwo, lecz wywołała podziemie i wzrost przestępczości — nie przyczyniła się do osiągnięcia celu, więc zawiodła na etapie przydatności.', rem: 'Środek, który szkodzi celowi zamiast go realizować, nie jest przydatny.' },
+      { id: 'T6-12', stage: 2, topic: 'Konieczność (monitoring twarzy)', src: '6, sl. 27', q: 'Dlaczego w UE nie montuje się na każdym rogu kamer rozpoznających twarze w celu karania za wykroczenia?', opts: ['Nie spełniałoby to kryterium przydatności', 'Naruszono by zasadę suwerenności narodu', 'Nie jest to środek konieczny, bo porządek można osiągnąć mniej uciążliwie (np. oświetleniem przestrzeni)', 'Ustawa unijna zakazuje wszelkich kamer miejskich'], a: 2, exp: 'Powszechna inwigilacja idzie dalej niż trzeba i nadmiernie ingeruje w prywatność — spośród przydatnych środków należy wybrać najmniej uciążliwy.', rem: 'Konieczność wymaga wyboru środka najmniej ingerującego w prawa i wolności ludzi.' },
+      { id: 'T6-13', stage: 2, topic: 'Równe traktowanie (art. 32)', src: '6, sl. 29–30', q: 'Czy zasada równego traktowania nakazuje państwu traktować każdego człowieka dokładnie tak samo w każdej sytuacji?', opts: ['Tak, wszelkie zróżnicowanie obywateli jest dyskryminacją', 'Nie — wymaga równego traktowania osób podobnych pod względem istotnej cechy powiązanej z wartościami demokratycznymi', 'Nie — dopuszcza zróżnicowanie wyłącznie ze względu na dochód', 'Tak, dlatego szczepienie seniorów w pierwszej kolejności było niekonstytucyjne'], a: 1, exp: 'Art. 32 zakazuje odmiennego traktowania bez obiektywnego uzasadnienia; czasem wartości demokratyczne wręcz nakazują odmienne traktowanie (np. seniorzy w Covid-19, uchodźcy, osoby z niepełnosprawnościami).', rem: 'Równe traktowanie dotyczy osób w takiej samej sytuacji; istotne różnice uzasadniają odmienność.' },
+      { id: 'T6-14', stage: 2, topic: 'Kontekst cechy różnicującej', src: '6, sl. 30', q: 'Który przykład z wykładu pokazuje, że ta sama cecha raz uzasadnia odmienne traktowanie, a innym razem nie?', opts: ['Płeć / ciąża: zakaz użycia broni wobec kobiety w widocznej ciąży, ale brak różnic przy zezwoleniach na działalność gospodarczą', 'Wiek: zakaz głosowania dla dorosłych w małych gminach', 'Pochodzenie: inne podatki przy sprzedaży nieruchomości', 'Obywatelstwo: prawo do prywatności tylko dla Polaków'], a: 0, exp: 'Cecha istotna w jednym kontekście (ochrona życia nienarodzonego przy użyciu broni) nie jest istotna w innym (wydawanie zezwoleń na biznes).', rem: 'Zawsze ocenia się, czy dana cecha jest istotna w konkretnym kontekście prawnym.' },
+      { id: 'T6-15', stage: 2, topic: 'Ochrona zaufania (stanowienie)', src: '6, sl. 32–33', q: 'Który przypadek z wykładu narusza zasadę ochrony zaufania wobec państwa przy stanowieniu prawa?', opts: ['Zwolnienie rolników z obowiązku rejestracji DG', 'Uchwalenie i opublikowanie 7 listopada 2018 r. ustawy ustanawiającej wolny od pracy 12 listopada 2018 r. ze skutkiem natychmiastowym', 'Konsultowanie projektu ustawy przez 6 miesięcy', 'Wyznaczenie rocznego vacatio legis dla nowej ustawy podatkowej'], a: 1, exp: 'Zbyt krótkie lub zerowe vacatio legis zaskakuje adresatów i uniemożliwia dostosowanie działalności (zamknięcie zakładów, odwołanie dostaw), naruszając zaufanie do państwa (wywiedzione z art. 2).', rem: 'Zasada ochrony zaufania zakazuje zastawiać pułapki legislacyjne i zaskakiwać zbyt krótkim vacatio legis.' },
+      { id: 'T6-16', stage: 2, topic: 'Ochrona zaufania (stosowanie)', src: '6, sl. 34', q: 'Jak organ władzy publicznej powinien postąpić zgodnie z zasadą ochrony zaufania w razie wątpliwości co do interpretacji przepisu lub oceny faktów?', opts: ['Rozstrzygnąć sprawę na korzyść Skarbu Państwa', 'Wstrzymać sprawę do zmiany ustawy przez parlament', 'Rozstrzygnąć sprawę na korzyść człowieka', 'Nałożyć średnią z możliwych kar pieniężnych'], a: 2, exp: 'Przy stosowaniu prawa organ nie może obarczać ludzi skutkami własnych błędów, wprowadzać ich w błąd, a wątpliwości powinien rozstrzygać na korzyść człowieka.', rem: 'Wątpliwości w stosowaniu prawa rozstrzyga się na korzyść jednostki.' },
+      { id: 'T6-17', stage: 2, topic: 'Suwerenność narodu (art. 4)', src: '6, sl. 35', q: 'Kogo oznacza „Naród” jako pierwotne źródło władzy zwierzchniej w RP (art. 4 i preambuła Konstytucji)?', opts: ['Wyłącznie osoby pochodzenia etnicznie polskiego', 'Ogół obywateli Rzeczypospolitej niezależnie od pochodzenia etnicznego', 'Lud pracujący miast i wsi', 'Wyłącznie głosującą większość parlamentarną'], a: 1, exp: 'Zgodnie z preambułą naród oznacza ogół obywateli RP bez względu na identyfikację etniczną — w przeciwieństwie do PRL („lud pracujący miast i wsi”).', rem: 'Naród w Konstytucji RP to wspólnota wszystkich obywateli, nie grupa etniczna ani klasa.' },
+      { id: 'T6-18', stage: 2, topic: 'Populizm', src: '6, sl. 36', q: 'Co według wykładu stanowi istotę zagrożenia zwanego populizmem?', opts: ['Kierowanie się opinią ekspertów zamiast sondaży', 'Przeciwstawianie woli „ludu” „elitom”, granie na lękach i głoszenie popularnych, lecz szkodliwych haseł wyłącznie dla zdobycia władzy', 'Organizowanie lokalnych referendów w sprawach inwestycji', 'System dwuizbowy parlamentu ograniczający dynamikę prac'], a: 1, exp: 'Populiści nie działają szczerze dla dobra narodu — wykorzystują media społecznościowe, wyolbrzymiają lęki i wskazują wrogów, by utrzymać władzę za wszelką cenę.', rem: 'Populizm wykorzystuje lęki i przeciwstawia „lud” „elitom” dla samej władzy.' },
+      { id: 'T6-19', stage: 2, topic: 'Demokracja bezpośrednia vs pośrednia', src: '6, sl. 37–38', q: 'Które z wymienionych rozwiązań jest instrumentem demokracji bezpośredniej?', opts: ['Wybory do Sejmu i Senatu', 'Wybory Prezydenta RP', 'Referendum ogólnokrajowe lub lokalne', 'Powołanie Rady Ministrów przez większość sejmową'], a: 2, exp: 'W demokracji bezpośredniej obywatele sami rozstrzygają konkretną sprawę (referendum); wybory przedstawicieli to demokracja pośrednia.', rem: 'Referendum = demokracja bezpośrednia; wybory przedstawicieli = demokracja pośrednia.' },
+      { id: 'T6-20', stage: 2, topic: 'Powoływanie rządu a wybory', src: '6, sl. 38', q: 'Czy Rada Ministrów (rząd) w Polsce pochodzi z wyborów bezpośrednich?', opts: ['Tak, głosuje się na premiera na osobnej karcie wyborczej', 'Nie — jest tworzona z udziałem Sejmu przez ukształtowaną w nim większość polityczną i podlega jego kontroli', 'Tak, wybierana jest przez wszystkich obywateli w referendum', 'Nie — powołuje ją samodzielnie Sąd Najwyższy'], a: 1, exp: 'W wyborach bezpośrednich obsadzamy Sejm, Senat, Prezydenta i większość organów samorządu; rząd tworzy większość polityczna w Sejmie.', rem: 'Rząd nie pochodzi z wyborów bezpośrednich, lecz z większości sejmowej.' },
+      { id: 'T6-21', stage: 2, topic: 'Zasada podziału władzy', src: '6, sl. 39–40', q: 'Na kontrolę której władzy najsilniej kładzie nacisk zasada podziału władzy i dlaczego?', opts: ['Władzy sądowniczej, bo ma największy aparat urzędniczy', 'Władzy wykonawczej (zwłaszcza rządu), bo dysponuje największym aparatem (np. policją, wojskiem) i jest najbardziej skłonna do dominacji', 'Senatu, bo nie podlega wyborom', 'Samorządu gminnego, bo działa pod kierownictwem premiera'], a: 1, exp: 'Władza wykonawcza obejmuje tysiące organów, wojsko i policję — brak jej kontroli grozi degeneracją w dyktaturę.', rem: 'Celem podziału władzy (art. 10) jest równowaga i powstrzymanie dominacji władzy wykonawczej.' },
+      { id: 'T6-22', stage: 2, topic: 'Administracja rządowa vs samorządowa', src: '6, sl. 41–44', q: 'Czym różni się zdecentralizowana administracja samorządowa od scentralizowanej rządowej?', opts: ['Samorządowa działa na szczeblu centralnym i podlega premierowi', 'Samorządowa jest samodzielna i niezależna, działa tylko lokalnie/regionalnie (gminy, powiaty, województwa) i nie stanowi zagrożenia dla demokracji', 'Rządowa zajmuje się wyłącznie sprawami gmin', 'Obie podlegają bezpośredniemu kierownictwu Prezydenta RP'], a: 1, exp: 'Administracja rządowa działa pod centralnym kierownictwem rządu na rzecz całego kraju; samorządowa nie ma centralnego zwierzchnika i stanowi filar demokracji.', rem: 'Administracja rządowa jest scentralizowana; samorządowa — zdecentralizowana i samodzielna.' },
+      { id: 'T6-23', stage: 2, topic: 'Dyktatura większości', src: '6, sl. 47', q: 'Kiedy według wykładu dochodzi do tzw. dyktatury większości w polskim parlamencie?', opts: ['Gdy rząd ma bezwzględną większość w Sejmie, a posłowie bezkrytycznie go popierają, ignorując opozycję i ekspertów', 'Gdy Senat zgłasza poprawki do ustawy budżetowej', 'Gdy Prezydent korzysta z prawa weta', 'Gdy frekwencja w wyborach przekracza 70%'], a: 0, exp: 'Gdy większość sejmowa bezkrytycznie wspiera własny rząd, funkcja kontrolna Sejmu słabnie lub zanika, co jest patologią zagrażającą demokracji.', rem: 'Dyktatura większości to sytuacja, w której większość nie kontroluje rządu i ignoruje opozycję.' },
+      { id: 'T6-24', stage: 2, topic: 'Władza sądownicza w demokracji', src: '6, sl. 48–49', q: 'Jaka jest zasadnicza różnica między pojęciami „niezawisłość” i „niezależność” w kontekście władzy sądowniczej?', opts: ['Niezawisłość odnosi się do sędziów (podlegają Konstytucji, ustawom, sumieniu i doświadczeniu), a niezależność do sądów (niepodlegających kierownictwu innych władz)', 'Niezawisłość oznacza brak prawa do sądu dla obcokrajowców', 'Oba terminy odnoszą się wyłącznie do prokuratury', 'Sędziowie są niezawiśli tylko wobec Sejmu, lecz podlegają ministrowi'], a: 0, exp: 'Niezawisłość chroni proces orzekania przez sędziego, a niezależność oznacza odrębność organizacyjną sądów od innych organów władzy.', rem: 'Sądy są niezależne od innych władz, a sędziowie — niezawiśli w orzekaniu.' },
+      { id: 'T6-25', stage: 2, topic: 'Społeczeństwo obywatelskie', src: '6, sl. 50–52', q: 'Co jest fundamentem społeczeństwa obywatelskiego i czy należą do niego wyłącznie osoby z polskim obywatelstwem?', opts: ['Wyłącznie obywatele polscy; fundamentem jest obowiązek wyborczy', 'Wolność słowa, zgromadzeń i zrzeszania się; nazwa ma genezę historyczną (przeciwieństwo poddańczego) i nie ogranicza się do formalnego obywatelstwa', 'Wyłącznie organizacje finansowane z budżetu państwa', 'Zakaz krytyki władz w mediach w celu utrzymania spokoju'], a: 1, exp: 'Słowo „obywatelskie” przeciwstawia pozycję mieszkańca w demokracji pozycji „poddanego” w państwie niedemokratycznym; nie odnosi się do wąskiego obywatelstwa.', rem: 'Społeczeństwo obywatelskie opiera się na wolności słowa, zgromadzeń i zrzeszania się oraz pluralizmie.' },
+      { id: 'T6-26', stage: 2, topic: 'Niepodległość vs suwerenność', src: '6, sl. 53', q: 'Która relacja między niepodległością a suwerennością państwa jest prawdziwa (np. Polska Ludowa po 1945 r. vs Królestwo Polskie XIX w.)?', opts: ['Każde niepodległe państwo jest automatycznie suwerenne', 'Państwo może być suwerenne bez niepodległości', 'Nie ma suwerenności bez niepodległości, ale państwo może być niepodległe bez pełnej suwerenności (jak Polska Ludowa)', 'Oba słowa oznaczają dokładnie to samo w nauce prawa'], a: 2, exp: 'Niepodległość to formalnie odrębny byt (stolica, granice, władze, prawo). Suwerenność to zdolność samodzielnego decydowania o polityce — Polska Ludowa była niepodległa, lecz niesuwerenna (podporządkowana ZSRR po Jałcie).', rem: 'Nie ma suwerenności bez niepodległości; niepodległość bez suwerenności jest możliwa.' },
+      { id: 'T6-27', stage: 2, topic: 'Przekazanie kompetencji (art. 90)', src: '6, sl. 54', q: 'Na jakich warunkach RP może przekazać organizacji międzynarodowej kompetencje organów władzy w niektórych sprawach (art. 90 Konstytucji)?', opts: ['Zwykłą uchwałą Rady Ministrów', 'Na podstawie umowy międzynarodowej za zgodą wyrażoną w ustawie przyjętej większością 2/3 głosów w Sejmie i Senacie (opcjonalnie referendum)', 'Jednostronnym rozporządzeniem Prezydenta RP', 'Wyłącznie bezwzględną większością głosów w Sejmie bez udziału Senatu'], a: 1, exp: 'Art. 90 wprowadzono z myślą o akcesji do UE (referendum 2003, wejście 2004): wymaga umowy i zgody ustawowej większością 2/3 w obu izbach lub referendum.', rem: 'Art. 90: umowa międzynarodowa + ustawa większością 2/3 w Sejmie i Senacie (lub referendum).' },
+
+      // ================= ETAP 3: TEMAT 7.3 (14 pytań) =================
+      { id: 'T73-01', stage: 3, topic: 'Cechy Sejmu i Senatu', src: '7.3, sl. 5–7', q: 'Który zestaw prawidłowo opisuje skład, kadencję i przymiotniki wyborów do obu izb polskiego parlamentu według slajdów?', opts: ['Sejm: 460 (powszechne, bezpośrednie, równe, proporcjonalne, tajne); Senat: 100 (powszechne, bezpośrednie, tajne); kadencja obu: 4 lata', 'Sejm: 400 (tajne, 4 lata); Senat: 100 (pośrednie, 5 lat)', 'Sejm: 460 (proporcjonalne, 5 lat); Senat: 100 (proporcjonalne, 4 lata)', 'Obie izby pochodzą z wyborów pośrednich na 4 lata'], a: 0, exp: 'Slajd 6 wymienia dla Sejmu 460 posłów i 5 przymiotników (powszechne, bezpośrednie, równe, proporcjonalne, tajne); slajd 7 dla Senatu 100 senatorów (powszechne, bezpośrednie, tajne) — obie kadencje trwają 4 lata.', rem: 'Sejm = 460 posłów (5 przymiotników), Senat = 100 senatorów; wszyscy z wyboru bezpośredniego.' },
+      { id: 'T73-02', stage: 3, topic: 'Mandat wolny', src: '7.3, sl. 5', q: 'Co oznacza wykonywanie mandatu poselskiego i senatorskiego zgodnie z koncepcją mandatu wolnego?', opts: ['Parlamentarzyści muszą głosować zgodnie z pisemną instrukcją wyborców z okręgu', 'Parlamentarzyści nie są związani instrukcjami wyborców', 'Parlamentarzyści nie mają obowiązku przestrzegania prawa', 'Parlamentarzyści mogą dowolnie zmieniać długość kadencji'], a: 1, exp: 'Mandat wolny oznacza, że posłów i senatorów nie wiążą instrukcje wyborców — działają samodzielnie (nie są odwoływalni instrukcją).', rem: 'Mandat wolny = brak związania instrukcjami wyborców.' },
+      { id: 'T73-03', stage: 3, topic: 'Ważniejsza izba', src: '7.3, sl. 5–7', q: 'Dlaczego ustrojowa pozycja Sejmu jest w Polsce wyraźnie silniejsza niż Senatu?', opts: ['Ponieważ tylko Sejm bierze udział w tworzeniu ustaw', 'Ponieważ Senat nie pełni funkcji kontrolnej nad rządem, a Sejm ma ostatnie słowo w ustawodawstwie i większą rolę kreacyjną', 'Ponieważ senatorowie nie pochodzą z wyborów powszechnych', 'Ponieważ kadencja Senatu trwa krócej'], a: 1, exp: 'Obie izby tworzą ustawy i pełnią funkcję kreacyjną, lecz wyłącznie Sejm kontroluje Radę Ministrów, ma ostatnie słowo przy ustawach i większą rolę w obsadzaniu organów.', rem: 'Sejm > Senat: wyłączna kontrola rządu, ostatnie słowo w ustawach, większa funkcja kreacyjna.' },
+      { id: 'T73-04', stage: 3, topic: 'Charakter polityczny izb', src: '7.3, sl. 8–11', q: 'Która izba jest bliżej bieżącego życia politycznego, a którą nazywa się „izbą refleksji”?', opts: ['Senat jest główną areną polityki medialnej; Sejm to „izba refleksji”', 'Sejm jest główną areną polityki medialnej; Senat to „izba refleksji”', 'Obie izby pełnią identyczną rolę polityczną i medialną', '„Izbą refleksji” nazywa się połączone komisje śledcze'], a: 1, exp: 'Ze względu na silniejszą pozycję to Sejm przyciąga ambitnych polityków i media; do Senatu trafiają zwykle doświadczeni politycy poza najgorętszym ogniem sporów.', rem: 'Sejm = centrum bieżącej polityki; Senat = „izba refleksji”.' },
+      { id: 'T73-05', stage: 3, topic: 'Komisje vs obrady plenarne', src: '7.3, sl. 9–10', q: 'Dlaczego oburzenie niską frekwencją podczas dyskusji na głównej sali sejmowej (plenum) nie jest w pełni uzasadnione?', opts: ['Bo posłowie głosują wyłącznie korespondencyjnie z domów', 'Bo najcięższa, specjalistyczna praca odbywa się w komisjach sejmowych, a na plenum głosuje się zgodnie ze stanowiskiem klubu lub koła', 'Bo na posiedzeniach plenarnych nie wolno debatować nad ustawami', 'Bo projekty ustaw przygotowuje wyłącznie Senat'], a: 1, exp: 'Komisje pracują w mniejszych salach nad projektami wymagającymi specjalistycznej wiedzy; dyskusja na plenum ma mniejsze praktyczne znaczenie niż praca w komisjach.', rem: 'Merytoryczna praca toczy się w komisjach sejmowych, a nie głównie na sali plenarnej.' },
+      { id: 'T73-06', stage: 3, topic: 'Funkcje parlamentu', src: '7.3, sl. 13', q: 'Który zestaw wymienia trzy zasadnicze funkcje polskiego parlamentu?', opts: ['Ustawodawcza, sądownicza, egzekucyjna', 'Ustawodawcza, kontrolna, kreacyjna', 'Wykonawcza, reprezentacyjna, nadzorcza', 'Konstytucyjna, administracyjna, fiskalna'], a: 1, exp: 'Parlament RP pełni trzy funkcje: ustawodawczą (tworzenie ustaw), kontrolną (Sejm wobec RM) i kreacyjną (obsadzanie stanowisk w organach władzy publicznej).', rem: '3 funkcje parlamentu: ustawodawcza, kontrolna (tylko Sejm) i kreacyjna.' },
+      { id: 'T73-07', stage: 3, topic: 'Inicjatywa ustawodawcza', src: '7.3, sl. 14', q: 'Na podstawie czyjej inicjatywy ustawodawczej (projektu) powstaje w Polsce najwięcej ustaw?', opts: ['Prezydenta RP', 'Senatu', 'Rady Ministrów (rządu)', 'Rzecznika Praw Obywatelskich'], a: 2, exp: 'Jak wskazuje wykład (sl. 14), najczęściej projekty ustaw kieruje do Sejmu Rada Ministrów (rząd).', rem: 'Najwięcej projektów ustaw trafia do Sejmu od Rady Ministrów.' },
+      { id: 'T73-08', stage: 3, topic: 'Zwykła większość głosów', src: '7.3, sl. 14', q: 'Jaką większością głosów Sejm uchwala ustawy (w pierwszym przejściu projektu) i na czym polega ta większość?', opts: ['Bezwzględną większością — ponad 50% głosów, wstrzymujący się to praktycznie „nie”', 'Zwykłą większością — więcej głosów za niż przeciw, a głosy wstrzymujące się nie mają praktycznego znaczenia', 'Większością 3/5 głosów', 'Większością ustawowej liczby posłów (min. 231)'], a: 1, exp: 'Przyjmując, odrzucając lub poprawiając projekt ustawy przed wysłaniem do Senatu, Sejm głosuje zwykłą większością — liczy się tylko przewaga „za” nad „przeciw”.', rem: 'Zwykła większość: więcej „za” niż „przeciw” (wstrzymujący się bez znaczenia).' },
+      { id: 'T73-09', stage: 3, topic: 'Rola Senatu i bezwzględna większość', src: '7.3, sl. 14', q: 'Gdy Senat odrzuci ustawę lub wprowadzi do niej poprawki, jak Sejm może odrzucić stanowisko Senatu?', opts: ['Zwykłą większością głosów', 'Bezwzględną większością głosów (ponad 50% głosów — wstrzymujące działają efektywnie jak „nie”)', 'Większością 2/3 głosów', 'Nie może — poprawki Senatu są ostateczne'], a: 1, exp: 'Ostatnie słowo należy do Sejmu, lecz odrzucenie stanowiska Senatu wymaga wyższego progu — bezwzględnej większości głosów (więcej niż 50%, więc wstrzymujący się utrudniają jej osiągnięcie).', rem: 'Odrzucenie stanowiska Senatu = bezwzględna większość (>50%; wstrzymujące działają jak „nie”).' },
+      { id: 'T73-10', stage: 3, topic: 'Rola Prezydenta i weto', src: '7.3, sl. 14', q: 'Co może zrobić Prezydent RP z uchwaloną przez parlament ustawą i jaką większością Sejm odrzuca weto ustawodawcze?', opts: ['Podpisać, zawetować (Sejm odrzuca większością 3/5 głosów) albo skierować do Trybunału Konstytucyjnego', 'Podpisać albo skierować do Sądu Najwyższego (weto odrzuca bezwzględna większość)', 'Zawetować bez możliwości odrzucenia przez Sejm', 'Wprowadzić własne poprawki i ogłosić w Dzienniku Ustaw'], a: 0, exp: 'Prezydent podpisuje ustawę, stosuje weto (odrzucane przez Sejm większością 3/5 głosów) albo kieruje ją do TK. Po zakończeniu procedury ustawa trafia do Dziennika Ustaw.', rem: 'Opcje Prezydenta: podpis, weto (Sejm 3/5) lub TK.' },
+      { id: 'T73-11', stage: 3, topic: 'Funkcja kontrolna Sejmu', src: '7.3, sl. 16', q: 'Dlaczego rząd nie ma obowiązku wykonać sugestii sformułowanych przez Sejm na podstawie uzyskanych informacji?', opts: ['Ponieważ informacje rządu są tajne', 'Ponieważ gdyby musiał je wykonać, władzę wykonawczą sprawowałby Sejm, co naruszałoby zasadę podziału władzy', 'Ponieważ sugestie musi najpierw zatwierdzić Senat', 'Ponieważ sugestie mają charakter wyłącznie historyczny'], a: 1, exp: 'Rząd musi się do sugestii Sejmu ustosunkować, ale nie musi ich wykonać — inaczej Sejm przejąłby rolę władzy wykonawczej.', rem: 'Sejm może żądać informacji, powołać komisję śledczą, oceniać i składać sugestie — ale nie rządzić za rząd.' },
+      { id: 'T73-12', stage: 3, topic: 'Czy Senat kontroluje rząd?', src: '7.3, sl. 5, 7', q: 'Czy Senat wykonuje funkcję kontrolną w stosunku do Rady Ministrów?', opts: ['Tak, w zakresie komisji śledczych', 'Tak, wspólnie z Sejmem głosuje wotum nieufności', 'Nie, Senat w ogóle nie wykonuje funkcji kontrolnej nad rządem', 'Tak, wyłącznie wobec ministrów bez teki'], a: 2, exp: 'Funkcję kontrolną w stosunku do Rady Ministrów wykonuje wyłącznie Sejm.', rem: 'Senat nie kontroluje rządu.' },
+      { id: 'T73-13', stage: 3, topic: 'Wotum nieufności', src: '7.3, sl. 17', q: 'Czym różni się wotum nieufności wobec premiera (całego rządu) od wotum nieufności wobec ministra?', opts: ['Premier: min. 46 posłów i wniosek konstruktywny (wskazuje nowego premiera); minister: min. 69 posłów i wniosek niekonstruktywny; oba wymagają min. 231 głosów', 'Premier: min. 69 posłów i niekonstruktywny; minister: min. 46 posłów i konstruktywny', 'Wobec premiera wystarczy zwykła większość głosów', 'Nowego ministra wskazuje Sejm w treści wniosku'], a: 0, exp: 'Oba wymagają większości ustawowej liczby posłów (min. 231), lecz wobec premiera wniosek składa min. 46 posłów ze wskazaniem następcy (konstruktywny), a wobec ministra min. 69 posłów (nowego wybiera premier).', rem: 'Premier = 46/231/konstruktywne; minister = 69/231/niekonstruktywne.' },
+      { id: 'T73-14', stage: 3, topic: 'Funkcja kreacyjna parlamentu', src: '7.3, sl. 20', q: 'Który zestaw prawidłowo opisuje przykłady funkcji kreacyjnej ze slajdu 20?', opts: ['Sejm wybiera sędziów TK; Sejm za zgodą Senatu wybiera Prezesa NIK, RPO i Rzecznika Praw Dziecka', 'Senat samodzielnie wybiera wszystkich sędziów Sądu Najwyższego', 'Sejm samodzielnie powołuje Prezesa Rady Ministrów bez udziału Prezydenta', 'Senat za zgodą Sejmu wybiera sędziów Trybunału Konstytucyjnego'], a: 0, exp: 'W ramach funkcji kreacyjnej Sejm wybiera sędziów TK, a za zgodą Senatu — Prezesa NIK, Rzecznika Praw Obywatelskich oraz Rzecznika Praw Dziecka.', rem: 'Sędziowie TK — Sejm; Prezes NIK, RPO, RPD — Sejm za zgodą Senatu.' },
+
+      // ================= ETAP 4: TEMAT 7.2 (10 pytań) =================
+      { id: 'T72-01', stage: 4, topic: 'System prezydencki', src: '7.2, sl. 5', q: 'Które twierdzenie trafnie charakteryzuje prezydencki system rządów?', opts: ['Prezydent pełni jedynie funkcję reprezentacyjną obok premiera', 'Prezydent z wyborów bezpośrednich stoi na czele rządu (nie ma osobnego premiera), a parlament nie powołuje ani nie odwołuje gabinetu', 'Parlament może swobodnie przegłosować wotum nieufności wobec rządu', 'Prezydent nie posiada prawa weta ustawodawczego'], a: 1, exp: 'W systemie prezydenckim prezydent z wyborów bezpośrednich kieruje rządem, ma weto ustawodawcze, a parlament może go jedynie złożyć z urzędu w razie naruszenia prawa.', rem: 'System prezydencki: brak premiera, rząd zależy wyłącznie od prezydenta.' },
+      { id: 'T72-02', stage: 4, topic: 'Parlamentarno-gabinetowy', src: '7.2, sl. 6', q: 'Kto jest najważniejszym organem władzy wykonawczej i jaka jest rola głowy państwa w klasycznym systemie parlamentarno-gabinetowym?', opts: ['Prezydent; parlament tylko doradza', 'Rząd z premierem na czele (powiązany z większością parlamentarną); głowa państwa (prezydent lub monarcha, np. w Szwecji) pełni funkcje wyłącznie reprezentacyjne', 'Monarcha dziedziczny kieruje policją i armią', 'Rząd nie może być zdymisjonowany przez parlament'], a: 1, exp: 'System parlamentarno-gabinetowy (od słowa „gabinet” = rząd) opiera się na rządzie zależnym od większości parlamentarnej; głowa państwa (wybierana zwykle przez parlament lub monarcha) nie rządzi.', rem: 'System parlamentarno-gabinetowy = rządzi rząd z premierem; głowa państwa reprezentuje.' },
+      { id: 'T72-03', stage: 4, topic: 'Polski wariant mieszany', src: '7.2, sl. 7–8', q: 'Jakie dwie cechy zaczerpnięte z systemu prezydenckiego wzmacniają Prezydenta RP w polskim systemie parlamentarno-gabinetowym?', opts: ['Kierowanie Radą Ministrów i prawo rozwiązania sądów', 'Pochodzenie z wyborów bezpośrednich oraz prawo weta ustawodawczego trudnego do odrzucenia', 'Możliwość samodzielnego odwołania premiera i wydawania ustaw', 'Powoływanie wszystkich ministrów bez udziału Sejmu'], a: 1, exp: 'W Polsce rząd działa pod przewodnictwem premiera, lecz Prezydent jest wybierany bezpośrednio i dysponuje silnym wetem — choć nie kieruje rządem ani bieżącymi sprawami państwa.', rem: 'Polskie elementy „prezydenckie”: bezpośredni wybór Prezydenta i weto ustawodawcze.' },
+      { id: 'T72-04', stage: 4, topic: 'Idea urzędu Prezydenta RP', src: '7.2, sl. 8', q: 'Jaką postawę Prezydenta RP wykład uznaje za sprzeczną z konstytucyjną ideą tego urzędu?', opts: ['Dbanie o prawa człowieka niezależnie od partii rządzącej', 'Stawanie na straży Konstytucji jako przeciwwaga dla rządu', 'Popieranie wyłącznie jednego ugrupowania i przedkładanie lojalności politycznej nad służbę Konstytucji i narodowi', 'Reprezentowanie całego narodu poza bieżącą polityką rządu'], a: 2, exp: 'Prezydent ma być apolitycznym strażnikiem Konstytucji i przeciwwagą dla silnego, politycznego rządu.', rem: 'Prezydent ma służyć Konstytucji i narodowi, a nie jednej partii politycznej.' },
+      { id: 'T72-05', stage: 4, topic: 'Organy władzy wykonawczej', src: '7.2, sl. 10', q: 'Jakie organy — poza wymienionymi wprost w art. 10 Prezydentem i Radą Ministrów — należą do władzy wykonawczej na podstawie dalszych przepisów Konstytucji?', opts: ['Sądy powszechne i administracyjne', 'Sejm i Senat w sprawach budżetu', 'Inne centralne (np. Prezes UOKiK) i terenowe (np. wojewodowie, policja, inspekcje) organy adm. rządowej oraz organy JST', 'Wyłącznie Najwyższa Izba Kontroli i RPO'], a: 2, exp: 'Wykładnia systemowa zalicza do władzy wykonawczej całą administrację rządową (centralną i terenową) oraz organy jednostek samorządu terytorialnego.', rem: 'Władza wykonawcza = Prezydent + rząd + cała adm. rządowa i samorządowa.' },
+      { id: 'T72-06', stage: 4, topic: 'Misja administracji publicznej', src: '7.2, sl. 11', q: 'Co jest podstawową misją administracji publicznej i jakie dwie cechy wyróżniają „potrzeby zbiorowe”?', opts: ['Maksymalizacja zysku budżetu; cechy: indywidualność i doraźność', 'Stałe zaspokajanie potrzeb zbiorowych (wspólnych dla dużej grupy i możliwych do zaspokojenia na skalę masową) oraz tworzenie warunków do zaspokajania indywidualnych', 'Uchwalanie ustaw podatkowych; cechy: tajność i centralizacja', 'Rozstrzyganie sporów cywilnych między obywatelami'], a: 1, exp: 'Potrzeby zbiorowe (porządek, bezpieczeństwo, edukacja, zdrowie, wodociągi, komunikacja) są wspólne dla dużej grupy i zaspokajane na skalę masową.', rem: 'Misja administracji: stałe zaspokajanie potrzeb zbiorowych (wspólne + masowe).' },
+      { id: 'T72-07', stage: 4, topic: 'Prezydent a adm. publiczna', src: '7.2, sl. 12', q: 'Dlaczego Prezydenta RP nie można uznać za typowy organ administracji publicznej?', opts: ['Ponieważ nie należy do władzy wykonawczej', 'Ponieważ jego zadaniem nie jest zaspokajanie potrzeb zbiorowych, świadczenie usług ani ochrona porządku publicznego', 'Ponieważ nie posiada żadnych kompetencji o charakterze administracyjnym', 'Ponieważ nie podlega Konstytucji'], a: 1, exp: 'Prezydent ma pojedyncze kompetencje administracyjne (np. nadawanie obywatelstwa), ale nie zaspokaja potrzeb zbiorowych ani nie dba o usługi/porządek publiczny.', rem: 'Prezydent należy do władzy wykonawczej, ale nie jest typowym organem administracji publicznej.' },
+      { id: 'T72-08', stage: 4, topic: 'Centralizacja w administracji', src: '7.2, sl. 13–14', q: 'Na czym polega centralizacja w polskiej administracji rządowej i jakie przykłady zadań jej podlegają?', opts: ['Każdy wojewoda ignoruje polecenia premiera; zadania: przedszkola i zieleń miejska', 'Hierarchiczne podporządkowanie rządowi z premierem na czele i obowiązek działania zgodnie z wolą wyższych organów; np. drogi krajowe, ochrona granic, bezpieczeństwo żywności', 'Niezależność służb od rządu; zadania: lokalne uliczki i szkoły podstawowe', 'Podporządkowanie całej policji wyłącznie wójtom gmin'], a: 1, exp: 'Scentralizowana administracja ma jeden ośrodek kierowniczy (w Polsce rząd z premierem na czele) i zaspokaja jednolicie potrzeby całego społeczeństwa.', rem: 'Centralizacja = hierarchia pod rządem do spraw ogólnopaństwowych bez lokalnej specyfiki.' },
+      { id: 'T72-09', stage: 4, topic: 'Decentralizacja i samorząd', src: '7.2, sl. 13, 15', q: 'Na jakich trzech szczeblach działa w Polsce samorząd terytorialny i przed kim odpowiadają politycznie jego organy?', opts: ['Osiedle, dzielnica, region; przed premierem', 'Gmina, powiat, województwo; wyłącznie przed lokalną/regionalną społecznością (w wyborach bezpośrednich)', 'Gmina, urząd wojewódzki, ministerstwo; przed wojewodą', 'Powiat, region, izba sejmowa; przed Sejmem'], a: 1, exp: 'Administracja samorządowa jest zdecentralizowana — samodzielna i niezależna; co do zasady administracja rządowa nie może organom samorządowym niczego kazać.', rem: 'Samorząd (gmina, powiat, województwo) odpowiada przed lokalną społecznością, nie przed rządem.' },
+      { id: 'T72-10', stage: 4, topic: 'Zadania gmin', src: '7.2, sl. 15', q: 'Które z wymienionych zadań typowo realizuje gmina (administracja zdecentralizowana)?', opts: ['Ochrona granic państwowych', 'Budowa dróg krajowych i autostrad', 'Lokalizacja przedszkoli i szkół podstawowych, zieleń publiczna, lokalne ulice i transport zbiorowy', 'Zapewnianie bezpieczeństwa żywności w skali całego kraju'], a: 2, exp: 'Gminy dostosowują decyzje do specyfiki swojej społeczności lokalnej (ulice, przedszkola, podstawówki, kultura, sport, zieleń, transport lokalny).', rem: 'Sprawy lokalne = samorząd; sprawy jednolicie ogólnokrajowe = rząd.' },
+
+      // ================= ETAP 5: TEMAT 7.4 (15 pytań) =================
+      { id: 'T74-01', stage: 5, topic: 'Wymiar sprawiedliwości', src: '7.4, sl. 5–6', q: 'Czym zajmują się organy władzy sądowniczej (wymiar sprawiedliwości) i jak władza ustawodawcza oraz wykonawcza mogą na nią oddziaływać?', opts: ['Rozstrzygają spory o prawo (między ludźmi oraz między ludźmi a państwem); pozostałe władze mogą oddziaływać tylko stanowiąc prawo', 'Wydają decyzje podatkowe; premier może zmienić każdy wyrok sądu', 'Tylko karzą za przestępstwa; Sejm rozstrzyga skargi kasacyjne', 'Zarządzają policją i prokuraturą w imieniu państwa'], a: 0, exp: 'Sądy działają jako niezawisły arbiter w sporach o ocenę prawną faktów; ustawodawcza i wykonawcza nie mogą ingerować inaczej niż stanowiąc prawo.', rem: 'Wymiar sprawiedliwości = rozstrzyganie sporów o prawo przez niezależne sądy.' },
+      { id: 'T74-02', stage: 5, topic: 'Rola sądów w demokracji', src: '7.4, sl. 7', q: 'Dlaczego bez niezależnej władzy sądowniczej prawa i wolności z konstytucji stałyby się fikcją?', opts: ['Bo tylko sądy mogą zmieniać Konstytucję', 'Bo nikt nie mógłby skutecznie kontrolować, czy prawa i wolności nie są w praktyce naruszane przez innych ludzi lub organy państwa', 'Bo sądy uchwalają ustawy o prawach człowieka', 'Bo sędziowie zastępują policję na ulicach'], a: 1, exp: 'Sama deklaracja praw bez niezależnej ochrony sądowej nie chroni obywatela przed bezprawiem władzy publicznej.', rem: 'Niezależne sądy zamieniają zapisane prawa w realną ochronę.' },
+      { id: 'T74-03', stage: 5, topic: 'Zasada prawa do sądu', src: '7.4, sl. 9', q: 'Komu przysługuje konstytucyjna zasada prawa do sądu?', opts: ['Wyłącznie obywatelom polskim w sprawach karnych', 'Każdej osobie fizycznej (niezależnie od obywatelstwa) oraz osobie prawnej w każdej sprawie', 'Wyłącznie osobom prawnym i przedsiębiorcom', 'Tylko w sporach między prywatnymi ludźmi (bez państwa)'], a: 1, exp: 'Nie może istnieć sytuacja, w której naruszono czyjeś prawa (również ze strony państwa) bez dostępu do sądu, wyroku i procedury umożliwiającej realną ochronę.', rem: 'Prawo do sądu przysługuje każdemu (bez względu na obywatelstwo) i osobom prawnym w każdej sprawie.' },
+      { id: 'T74-04', stage: 5, topic: 'Zasada dwuinstancyjności', src: '7.4, sl. 10', q: 'Jaki jest cel konstytucyjnej zasady dwuinstancyjności sądów?', opts: ['Dwukrotne ukaranie sprawcy w celu zwiększenia prewencji', 'Umożliwienie zbadania orzeczenia I instancji przez sąd wyższej instancji w celu eliminowania błędów proceduralnych, wykładni lub faktów', 'Przyśpieszenie egzekucji komorniczej', 'Przeniesienie każdej sprawy automatycznie do Sądu Najwyższego'], a: 1, exp: 'Możliwość odwołania do sądu II instancji pozwala wykryć błędy w procedurze, wykładni prawa oraz ustaleniach faktycznych.', rem: 'Dwuinstancyjność chroni przed błędami w orzeczeniu I instancji.' },
+      { id: 'T74-05', stage: 5, topic: 'Gwarancje niezawisłości', src: '7.4, sl. 12', q: 'Jakie dwie gwarancje niezawisłości sędziowskiej opisuje wykład i kiedy można zatrzymać sędziego bez zgody sądu?', opts: ['Kadencyjność 4-letnia i mandat wolny; zawsze na polecenie ministra', 'Nieusuwalność sędziego i immunitet sędziowski; zatrzymać można tylko przy ujęciu na gorącym uczynku przestępstwa', 'Kontrola ze strony premiera i zakaz orzekania kar; bez wyjątków', 'Prawo weta i tajność wyroków; na wniosek prokuratora'], a: 1, exp: 'Nieusuwalność chroni przed zemstą za wyrok, a immunitet (odp. karna tylko za zgodą sądu, zatrzymanie jedynie na gorącym uczynku) blokuje presję ze strony władzy wykonawczej.', rem: 'Gwarancje niezawisłości: nieusuwalność + immunitet sędziowski (wyjątek: gorący uczynek).' },
+      { id: 'T74-06', stage: 5, topic: 'Struktura władzy sądowniczej', src: '7.4, sl. 14–15', q: 'Które organy wchodzą w skład sądownictwa w Polsce jako sądy szczególne?', opts: ['Sąd Najwyższy i Trybunał Konstytucyjny', 'Sądy administracyjne (WSA, NSA) oraz sądy wojskowe (garnizonowe, okręgowe)', 'Sądy rejonowe, okręgowe i apelacyjne', 'Trybunał Stanu i sądy gospodarcze'], a: 1, exp: 'Władza sądownicza = sądy (SN, powszechne, szczególne: adm. i wojskowe) + trybunały (TK, TS).', rem: 'Sądy szczególne = wyjątek od powszechnych: administracyjne i wojskowe.' },
+      { id: 'T74-07', stage: 5, topic: 'Sąd Najwyższy', src: '7.4, sl. 16', q: 'Nad orzeczeniami których sądów Sąd Najwyższy sprawuje nadzór orzeczniczy?', opts: ['Wszystkich sądów i trybunałów w Polsce', 'Wyłącznie sądów administracyjnych i Trybunału Stanu', 'Sądów powszechnych i wojskowych (nie administracyjnych ani trybunałów)', 'Wyłącznie sądów rejonowych w sprawach karnych'], a: 2, exp: 'SN rozpatruje skargi kasacyjne od wyroków sądów powszechnych i wojskowych, podejmuje uchwały ujednolicające wykładnię oraz rozstrzyga protesty i ważność wyborów/referendów.', rem: 'SN nadzoruje sądy powszechne i wojskowe + orzeka o ważności wyborów i referendów.' },
+      { id: 'T74-08', stage: 5, topic: 'Sądy powszechne', src: '7.4, sl. 17', q: 'Co w języku prawnym oznaczają „sprawy egzekucyjne” rozpoznawane w sądach powszechnych?', opts: ['Wyłącznie wykonywanie kary pozbawienia wolności', 'Przymusowe wykonanie zobowiązań/obowiązków z zakresu prawa cywilnego (łac. exsecutio)', 'Sprawy karne o największym zagrożeniu karą', 'Kontrolę wykonania decyzji administracyjnych przez wojewodę'], a: 1, exp: 'Sądy powszechne orzekają we wszystkich sprawach niezastrzeżonych dla innych (cywilne, karne, rodzinne, pracy i ubezpieczeń, gospodarcze, ksiąg wieczystych i egzekucyjne).', rem: 'Egzekucja w prawie cywilnym to przymusowe wykonanie obowiązku, nie kara śmierci.' },
+      { id: 'T74-09', stage: 5, topic: 'Sądy administracyjne', src: '7.4, sl. 19', q: 'Co między innymi kontrolują sądy administracyjne (WSA w I, NSA w II instancji)?', opts: ['Wyłącznie sprawy rozwodowe i spadkowe', 'Zgodność z prawem decyzji administracyjnych, bezczynność administracji oraz zgodność aktów prawa miejscowego z ustawami', 'Zgodność ustaw z Konstytucją', 'Odpowiedzialność karną żołnierzy w służbie czynnej'], a: 1, exp: 'Sądy administracyjne kontrolują legalność działań administracji publicznej (skargi na decyzje, bezczynność oraz akty prawa miejscowego, np. uchwały rad gmin).', rem: 'Sądy administracyjne badają decyzje, bezczynność organów i akty prawa miejscowego.' },
+      { id: 'T74-10', stage: 5, topic: 'Sądy wojskowe', src: '7.4, sl. 20', q: 'Jakimi sprawami zajmują się sądy wojskowe i jak przebiega ich struktura instancyjna?', opts: ['Sprawami cywilnymi żołnierzy; WSA i NSA', 'Odpowiedzialnością karną żołnierzy w czynnej służbie; wojskowe sądy garnizonowe (odpowiednik rejonowych) i okręgowe, pod nadzorem Izby Wojskowej SN', 'Sprawami majątkowymi armii; wyłącznie jeden szczebel', 'Sprawami wszystkich pracowników cywilnych ministerstwa obrony'], a: 1, exp: 'Sądy wojskowe rozpatrują wyłącznie sprawy karne żołnierzy w służbie czynnej w dwóch instancjach pod nadzorem Izby Wojskowej Sądu Najwyższego.', rem: 'Wojskowe = sprawy karne żołnierzy w czynnej służbie (garnizonowe → okręgowe → Izba Wojskowa SN).' },
+      { id: 'T74-11', stage: 5, topic: 'TK — kontrola norm i akty miejscowe', src: '7.4, sl. 21', q: 'Który rodzaj aktów jest WYŁĄCZONY spod hierarchicznej kontroli norm sprawowanej przez Trybunał Konstytucyjny?', opts: ['Ustawy uchwalone przez parlament', 'Rozporządzenia Rady Ministrów', 'Akty prawa miejscowego (bo ich zgodność z aktami wyższymi badają sądy administracyjne)', 'Umowy międzynarodowe'], a: 2, exp: 'TK bada zgodność aktów niższego rzędu z aktami wyższego rzędu, z wyjątkiem aktów prawa miejscowego — te należą do sądów administracyjnych.', rem: 'Ustawy/rozporządzenia = TK; akty prawa miejscowego = sądy administracyjne.' },
+      { id: 'T74-12', stage: 5, topic: 'TK — skarga i spory kompetencyjne', src: '7.4, sl. 21–22', q: 'Czym jest pozytywny spór kompetencyjny rozstrzygany przez TK (np. Prezydent vs Premier ws. Rady Europejskiej)?', opts: ['Sytuacją, gdy żaden organ nie chce się zająć sprawą', 'Sytuacją, gdy dwa lub więcej centralnych organów konstytucyjnych chce zająć się tą samą sprawą', 'Skargą obywatela po wyczerpaniu sądów powszechnych', 'Badaniem zgodności programu partii politycznej z Konstytucją'], a: 1, exp: 'Spór negatywny = żaden organ nie chce; spór pozytywny = dwa lub więcej organów chcą zająć się sprawą. TK orzeka także o skardze konstytucyjnej, partiach politycznych i tymczasowej przeszkodzie dla Prezydenta.', rem: 'Spór pozytywny = spór „ja chcę”; negatywny = „nikt nie chce”.' },
+      { id: 'T74-13', stage: 5, topic: 'TK — moc orzeczeń i kontekst 2015', src: '7.4, sl. 23', q: 'Jaką moc mają orzeczenia Trybunału Konstytucyjnego i jaki jest obowiązek Premiera?', opts: ['Są opinią doradczą; Premier może odmówić publikacji', 'Mają moc powszechnie obowiązującą i są ostateczne, a Premier ma bezwzględny obowiązek publikować je w Dzienniku Ustaw', 'Podlegają zaskarżeniu do Sądu Najwyższego', 'Tracą ważność po roku, jeśli Sejm ich nie potwierdzi'], a: 1, exp: 'Akt uznany za niezgodny traci moc z dniem ogłoszenia (lub innym wskazanym). Wykład dodaje też, że spór o wybór części sędziów pod koniec 2015 r. negatywnie rzutuje na orzecznictwo TK ostatnich 11 lat.', rem: 'Orzeczenia TK są ostateczne i powszechnie obowiązujące; Premier musi je publikować w Dz.U.' },
+      { id: 'T74-14', stage: 5, topic: 'Trybunał Stanu — zakres i kary', src: '7.4, sl. 24–25', q: 'Co to jest delikt konstytucyjny i kto z urzędu przewodniczy Trybunałowi Stanu?', opts: ['Drobne wykroczenie urzędnika gminnego; przewodniczy Minister Sprawiedliwości', 'Naruszenie Konstytucji lub ustawy przez najważniejszych funkcjonariuszy w związku ze sprawowanym urzędem; przewodniczy Pierwszy Prezes Sądu Najwyższego', 'Przestępstwo skarbowe przedsiębiorcy; przewodniczy Marszałek Senatu', 'Każda decyzja uchylona przez NSA; przewodniczy Prezes TK'], a: 1, exp: 'Przed TS odpowiadają m.in. Prezydent, członkowie RM, Prezes NBP; przewodniczy Pierwszy Prezes SN, sędziów wybiera Sejm. Za przestępstwa TS wymierza kary z ustaw karnych, a za inne delikty — np. utratę praw wyborczych i zakaz stanowisk kierowniczych.', rem: 'Delikt konstytucyjny = naruszenie Konstytucji/ustawy przez najwyższe osoby w związku z urzędem.' },
+      { id: 'T74-15', stage: 5, topic: 'Trybunał Stanu — oskarżenie i praktyka', src: '7.4, sl. 26', q: 'Kto stawia w stan oskarżenia przed Trybunałem Stanu odpowiednio Prezydenta RP i członków Rady Ministrów, oraz ile razy po 1989 r. TS kogokolwiek skazał?', opts: ['Prezydenta — Sejm, RM — Senat; skazał 12 razy', 'Prezydenta — Zgromadzenie Narodowe (Sejm i Senat wspólnie), RM — Sejm; skazał tylko raz, w 1997 r. (afera alkoholowa)', 'Obu stawia Sąd Najwyższy; nigdy nikogo nie skazał', 'Obu stawia Trybunał Konstytucyjny; skazał raz w 2015 r.'], a: 1, exp: 'Uchwały zapadają wysokimi większościami ponad podziałami; po 1989 r. jedyne skazanie miało miejsce w 1997 r. wobec dwóch wysokich funkcjonariuszy za aferę alkoholową z przełomu 1989/1990 r.', rem: 'Prezydent: Zgromadzenie Narodowe; RM: Sejm. Jedyne skazanie po 1989 r.: 1997 r.' },
+
+      // ================= ETAP 6: TEMAT 8 (18 pytań) =================
+      { id: 'T8-01', stage: 6, topic: 'Geneza i istota SGR', src: '8, sl. 5–6, 9', q: 'Które twierdzenie trafnie opisuje społeczną gospodarkę rynkową (SGR)?', opts: ['Powstała w USA w latach 80. XX w.; jedynym celem jest maksymalny wzrost PKB', 'Powstała w RFN pod koniec lat 40. XX w.; celem rynku i wzrostu jest dobrobyt wszystkich ludzi, chroniący wolność, godność i spokój społeczny', 'Oznacza państwową własność większości fabryk i centralne planowanie', 'Jest to inna nazwa gospodarki wolnorynkowej bez jakiejkolwiek ingerencji państwa'], a: 1, exp: 'SGR powstała w RFN pod koniec lat 40.; leży u podstaw m.in. Niemiec, Austrii, Polski i UE. W przeciwieństwie do wolnorynkowej państwo czasem ingeruje, by zapewnić wszystkim udział w dobrobycie.', rem: 'W SGR wzrost gospodarczy nie jest celem samym w sobie, lecz środkiem do dobrobytu wszystkich.' },
+      { id: 'T8-02', stage: 6, topic: 'SGR vs centralnie planowana i neoliberalizm', src: '8, sl. 8, 10', q: 'Który przykład podaje wykład jako ilustrację braku wdrożenia SGR mimo wysokiego wzrostu gospodarczego?', opts: ['Polska lat 80. — produkcja wagonów kolejowych', 'Austria w XXI wieku', 'USA od początku lat 80. XX w. (neoliberalizm, rozjazd wydajności i płac, spadek jakości życia wg Social Progress Index)', 'Niemcy zachodnie w latach 50.'], a: 2, exp: 'Gospodarka centralnie planowana (PRL — wagony vs braki w sklepach) była skompromitowaną alternatywą bez rynku; z kolei USA to przykład neoliberalizmu, gdzie mimo wzrostu rosną nierówności.', rem: 'SGR odróżnia się zarówno od gospodarki centralnie planowanej, jak i neoliberalizmu.' },
+      { id: 'T8-03', stage: 6, topic: 'Polityka gosp. a społeczna', src: '8, sl. 11', q: 'Jak w SGR powinna wyglądać relacja polityki gospodarczej i społecznej?', opts: ['Państwo prowadzi wyłącznie politykę społeczną zasiłków bez ochrony konkurencji', 'Polityka gospodarcza ma prowadzić do efektów społecznych (np. ochrona konkurencji, pełne zatrudnienie), a gdy to nie wystarcza — państwo wspiera bezpośrednio (np. zasiłki, płaca minimalna, kontrola cen paliwa po wojnie w Iranie w 2026 r.)', 'Państwo nie może ingerować nawet w sytuacjach kryzysowych', 'Zasiłki socjalne są w SGR zakazane jako nieefektywne'], a: 1, exp: 'W SGR musi zachodzić symbioza obu polityk: najpierw polityka gospodarcza zapobiegająca potrzebie socjalu, a uzupełniająco bezpośrednia ochrona społeczna i interwencje kryzysowe.', rem: 'SGR łączy politykę gospodarczą ze społeczną (symbioza, a nie rezygnacja z jednej z nich).' },
+      { id: 'T8-04', stage: 6, topic: 'Art. 20 Konstytucji — 3 filary', src: '8, sl. 13–14', q: 'Jakie trzy filary składają się na społeczną gospodarkę rynkową w art. 20 Konstytucji RP?', opts: ['Wolność działalności gospodarczej, własność prywatna oraz solidarność, dialog i współpraca partnerów społecznych', 'Wolność słowa, własność państwowa oraz planowanie gospodarcze', 'Zrównoważony rozwój, konkurencja i nacjonalizacja strategiczna', 'Gospodarstwo rodzinne, płaca minimalna i budżet państwa'], a: 0, exp: 'Art. 20 wymienia dokładnie: wolność działalności gospodarczej, własność prywatną oraz solidarność, dialog i współpracę partnerów społecznych.', rem: '3 filary z art. 20: wolność gospodarcza + własność prywatna + solidarność, dialog i współpraca.' },
+      { id: 'T8-05', stage: 6, topic: 'Wolność gosp. a państwo', src: '8, sl. 15–16', q: 'Czy państwo lub gmina może korzystać z konstytucyjnej wolności działalności gospodarczej, zakładając np. dowolne hotele i sklepy?', opts: ['Tak, bo wolność gospodarcza przysługuje wszystkim podmiotom w równym stopniu', 'Nie — wolność gospodarcza jest prawem człowieka chroniącym przed państwem; podmiot publiczny może prowadzić biznes tylko wyjątkowo na podstawie ustawy (np. lokalny transport zbiorowy)', 'Tak, pod warunkiem że posiada ponad 50% udziałów', 'Nie — podmioty publiczne nie mogą prowadzić nawet transportu zbiorowego'], a: 1, exp: 'Państwo nie jest adresatem wolności gospodarczej; samorząd zakłada spółkę transportu zbiorowego na podstawie upoważnienia ustawowego, nie z tytułu wolności gospodarczej.', rem: 'Wolność gospodarcza chroni ludzi przed państwem; państwo działa w gospodarce tylko wyjątkowo z ustawy.' },
+      { id: 'T8-06', stage: 6, topic: 'Reglamentacja (art. 22)', src: '8, sl. 17–18', q: 'Jakie dwa warunki muszą być spełnione łącznie dla ograniczenia (reglamentacji) wolności działalności gospodarczej według art. 22 Konstytucji?', opts: ['Rozporządzenie Rady Ministrów i interes fiskalny państwa', 'Ustawa oraz ważny interes publiczny (i zgodność z zasadą proporcjonalności)', 'Uchwała rady gminy i dowolna potrzeba społeczna', 'Decyzja UOKiK i zgoda stowarzyszeń branżowych'], a: 1, exp: 'Art. 22 wymaga formy ustawy (nie rozporządzenia ani aktu prawa miejscowego) oraz ważnego (oczywistego dla rozsądnej osoby) interesu publicznego, a także proporcjonalności.', rem: 'Reglamentacja (art. 22) = tylko w ustawie + tylko dla ważnego interesu publicznego + proporcjonalnie.' },
+      { id: 'T8-07', stage: 6, topic: 'Własność prywatna i kontrola państwa', src: '8, sl. 19–21', q: 'Kiedy spółka akcyjna działająca na podstawie Kodeksu spółek handlowych jest w świetle wykładu uznawana za przedsiębiorcę państwowego?', opts: ['Wyłącznie gdy 100% jej akcji należy do Skarbu Państwa', 'Gdy państwo może skutecznie wpływać na jej decyzje, przede wszystkim posiadając bezpośrednio lub pośrednio ponad połowę udziałów lub akcji', 'Nigdy — każda spółka handlowa jest prywatna', 'Gdy zatrudnia ponad 250 pracowników'], a: 1, exp: 'Konstytucja wyklucza dominację przedsiębiorców kontrolowanych przez państwo w gospodarce; o kontroli decyduje możliwość skutecznego wpływu (zwykle >50% udziałów/akcji).', rem: 'Własność prywatna musi dominować; kontrola państwa (>50% akcji/udziałów) czyni spółkę państwową.' },
+      { id: 'T8-08', stage: 6, topic: 'Nacjonalizacja', src: '8, sl. 22', q: 'Czy powszechna nacjonalizacja istotnych gałęzi gospodarki jest zgodna z Konstytucją RP?', opts: ['Tak, o ile rząd uchwali ją rozporządzeniem', 'Nie — jest wykluczona przez konstytucyjną dominację własności prywatnej; ograniczony udział państwa wymaga interesu publicznego (np. bezpieczeństwo energetyczne)', 'Tak, pod warunkiem wypłaty odszkodowania', 'Nie — państwo nie może posiadać nawet jednej akcji w spółce energetycznej'], a: 1, exp: 'Nacjonalizacja na wielką skalę sprzeciwia się prymatowi własności prywatnej, choć ograniczone udziały państwowe (np. spółki energetyczne) są dopuszczalne z uwagi na interes publiczny.', rem: 'Powszechna nacjonalizacja jest niekonstytucyjna; ograniczony udział państwa wymaga interesu publicznego.' },
+      { id: 'T8-09', stage: 6, topic: 'Ochrona własności i dziedziczenia', src: '8, sl. 23, 25', q: 'Co poza samym prawem własności nakazują chronić art. 21 i art. 64 Konstytucji?', opts: ['Wyłącznie wartość akcji na giełdzie', 'Prawo dziedziczenia oraz inne prawa majątkowe (np. najem, dzierżawa, patenty, majątkowe prawa autorskie)', 'Tylko ruchomości o wartości powyżej 10 000 zł', 'Wyłącznie własność nieruchomości rolnych'], a: 1, exp: 'Oprócz własności (K.c. art. 140–231) Konstytucja chroni jej dziedziczenie (K.c. art. 922–1087) oraz inne prawa majątkowe (najem, dzierżawa, prawa na dobrach niematerialnych).', rem: 'Konstytucja (art. 21 i 64) chroni własność, inne prawa majątkowe i dziedziczenie.' },
+      { id: 'T8-10', stage: 6, topic: 'Wywłaszczenie i przepadek', src: '8, sl. 24', q: 'Kiedy dopuszczalne jest wywłaszczenie konkretnej rzeczy i jak ma się do tego karny przepadek rzeczy z przestępstwa?', opts: ['Wywłaszczenie tylko na cele publiczne i za słusznym odszkodowaniem (dla nieruchomości wg ugn 1997 — wartość rynkowa); przepadek karny bez odszkodowania nie jest sprzeczny z Konstytucją', 'Wywłaszczenie na dowolny cel prywatny bez odszkodowania', 'Za przepadek kradzionej rzeczy państwo musi zapłacić cenę rynkową', 'Ustawy regulują wywłaszczenie głównie w odniesieniu do ruchomości'], a: 0, exp: 'Odebranie konkretnej rzeczy musi służyć celowi publicznemu za słusznym odszkodowaniem; natomiast przy przepadku rzeczy pochodzących z przestępstwa wynagradzanie nie byłoby słuszne.', rem: 'Wywłaszczenie = cel publiczny + słuszne odszkodowanie (rynkowe dla nieruchomości).' },
+      { id: 'T8-11', stage: 6, topic: 'Granice własności', src: '8, sl. 26–27', q: 'Sąsiad otwiera w mieszkaniu w bloku uciążliwy warsztat kamieniarski. Jakie dwie granice prawa własności z K.c. narusza takie zachowanie?', opts: ['Reglamentację i nacjonalizację', 'Zasady współżycia społecznego oraz społeczno-gospodarcze przeznaczenie prawa', 'Zasadę proporcjonalności i art. 66 Konstytucji', 'Wywłaszczenie i przepadek korzyści'], a: 1, exp: 'Własność nie jest absolutna: poza ustawą ograniczają ją zasady współżycia społecznego (nie zakłócać spokoju sąsiadów) oraz społeczno-gospodarcze przeznaczenie mieszkania (zamieszkiwanie).', rem: 'Granice własności: ustawa + zasady współżycia społecznego + społeczno-gospodarcze przeznaczenie prawa.' },
+      { id: 'T8-12', stage: 6, topic: 'Granice własności vs wywłaszczenie', src: '8, sl. 28', q: 'Zakaz usuwania z samochodu katalizatora lub filtra cząstek stałych w porównaniu do zabrania działki pod autostradę to odpowiednio:', opts: ['Wywłaszczenie i granica własności', 'Oba przypadki to wywłaszczenie wymagające odszkodowania', 'Wyznaczanie granic własności (bez odszkodowania) oraz wywłaszczenie konkretnej rzeczy (za odszkodowaniem)', 'Oba są niezgodne z art. 64 Konstytucji'], a: 2, exp: 'Ustawowe ograniczenie szkodliwego użytku własności jako rodzaju prawa nie jest wywłaszczeniem i nie rodzi odszkodowania; odebranie konkretnej działki Jana Kowalskiego to wywłaszczenie.', rem: 'Zakaz szkodzenia własnością = granica (brak odszkodowania); zabranie konkretnej działki = wywłaszczenie (odszkodowanie).' },
+      { id: 'T8-13', stage: 6, topic: 'Partnerzy społeczni (dynamika)', src: '8, sl. 29–30', q: 'Dlaczego wsparcie strony słabszej w ramach solidarności i dialogu partnerów społecznych (np. pracowników vs pracodawców) jest zjawiskiem dynamicznym?', opts: ['Ponieważ Konstytucja zmienia się co roku', 'Ponieważ siła stron zmienia się z warunkami gospodarczymi (np. przy wysokim bezrobociu pracownik jest słabszy niż przy niskim)', 'Ponieważ dotyczy wyłącznie relacji państwo–obywatel', 'Ponieważ przedsiębiorcy nigdy nie potrzebują regulacji'], a: 1, exp: 'W warunkach wysokiego bezrobocia państwo powinno intensywniej wspierać zatrudnienie i bezrobotnych; przy niskim bezrobociu pozycja pracownika jest silniejsza, co uzasadnia inną politykę.', rem: 'Ochrona słabszego partnera społecznego dostosowuje się do aktualnych warunków rynku.' },
+      { id: 'T8-14', stage: 6, topic: 'Zrównoważony rozwój (art. 5)', src: '8, sl. 33–34', q: 'Jakie przesłanie niesie konstytucyjna zasada zrównoważonego rozwoju (art. 5), zwana zasadą sprawiedliwości międzypokoleniowej?', opts: ['Priorytet bieżącego zysku nad przyszłymi pokoleniami', '„Nie przejeść wszystkiego od razu” (Jan Boć) — ograniczenie eksploatacji środowiska i walka ze zmianą klimatu, co uzasadnia ograniczanie własności i wolności gosp.', 'Pełną dowolność korzystania z własności, nawet gdy degraduje środowisko', 'Zakaz prowadzenia jakiejkolwiek działalności gospodarczej'], a: 1, exp: 'To przeciwieństwo hasła „po nas choćby potop!” — pozwala państwu ograniczać własność i wolność gospodarczą, gdy korzyść odbywa się kosztem degradacji środowiska.', rem: 'Zrównoważony rozwój chroni zasoby dla przyszłych pokoleń i uzasadnia ograniczenia praw gospodarczych.' },
+      { id: 'T8-15', stage: 6, topic: 'Art. 65 — wolność pracy i płaca min.', src: '8, sl. 35–36', q: 'Które stwierdzenie o art. 65 Konstytucji (wybór zawodu i płaca minimalna) jest prawidłowe?', opts: ['Konstytucja określa stałą kwotę płacy minimalnej w złotych', 'Prace społeczne za wykroczenia lub przestępstwa naruszają Konstytucję jako praca przymusowa', 'Państwo ma obowiązek wprowadzić płacę minimalną (szczegóły w ustawie z 2002 r. i corocznym rozporządzeniu), a proporcjonalne wyjątki od wolności wyboru pracy (np. prace społeczne) są ustawowo dopuszczalne', 'Praca w dowolnym miejscu musi być przydzielana przez państwo'], a: 2, exp: 'Art. 65 gwarantuje wolność zawodu/miejsca pracy (z proporcjonalnymi wyjątkami ustawowymi, np. ograniczenie wolności) i nakazuje ustanowić płacę minimalną bez podawania kwoty w Konstytucji.', rem: 'Konstytucja wymusza samo istnienie płacy minimalnej; konkretną stawkę ustala corocznie rozporządzenie.' },
+      { id: 'T8-16', stage: 6, topic: 'Pełne, produktywne zatrudnienie i PIP', src: '8, sl. 37–39', q: 'Który przepis Konstytucji zobowiązuje państwo do nadzoru nad warunkami pracy (realizowanego przez PIP z ustawy z 2007 r.) oraz co zawiera art. 66?', opts: ['Art. 24 (nadzór PIP); art. 66 — BHP, dni ustawowo wolne, płatny urlop i maksymalne normy czasu pracy', 'Art. 23 (nadzór PIP); art. 66 — wyłącznie zasiłki dla bezrobotnych', 'Art. 22 (nadzór PIP); art. 66 — zakaz zwolnień pracowników', 'Art. 20 (nadzór PIP); art. 66 — obowiązek zatrudnienia każdego w spółkach skarbu państwa'], a: 0, exp: 'Art. 65 mówi o produktywnym zatrudnieniu (przeciwieństwo PRL: „czy się stoi, czy się leży...”); art. 66 daje 4 uprawnienia pracownicze; art. 24 nakłada obowiązek nadzoru (Państwowa Inspekcja Pracy).', rem: 'Art. 24 = nadzór (PIP); art. 66 = BHP, dni wolne, płatny urlop, max czas pracy.' },
+      { id: 'T8-17', stage: 6, topic: 'Ustrój rolny (art. 23)', src: '8, sl. 40–41', q: 'Jak art. 23 Konstytucji (gospodarstwo rodzinne podstawą ustroju rolnego) odnosi się do art. 21 (własność) i art. 22 (wolność gospodarcza)?', opts: ['Znosi ochronę własności dla wszystkich rolników', 'Wprost zastrzega, że preferencyjne traktowanie gospodarstw rodzinnych (kosztem rolnictwa przemysłowego) nie narusza art. 21 i 22', 'Daje identyczne uprawnienia wielkim farmom korporacyjnym co rodzinom', 'Dotyczy wyłącznie gospodarstw państwowych'], a: 1, exp: 'Art. 23 ułatwia rozwój gospodarstw rodzinnych i pozwala ograniczać wielkie fermy przemysłowe, zastrzegając wprost zgodność z art. 21 i 22.', rem: 'Preferencje dla gospodarstw rodzinnych z art. 23 nie naruszają ochrony własności ani wolności gosp.' },
+      { id: 'T8-18', stage: 6, topic: 'Skutki rolnictwa przemysłowego', src: '8, sl. 42', q: 'Jakie niekorzystne skutki przemysłowego rolnictwa (przykład USA, Indonezji, Brazylii) wskazuje wykład jako argument za art. 23?', opts: ['Wyłącznie wyższe ceny żywności w miastach', 'Problemy społeczne (utrata gospodarstw, ubóstwo wsi), zdrowotne (niższa wartość odżywcza) i ekologiczne (większa degradacja środowiska)', 'Brak możliwości eksportu produktów rolnych', 'Nadmierną liczbę małych gospodarstw rodzinnych'], a: 1, exp: 'Twórcy Konstytucji w latach 90. stworzyli przepis sprzyjający współcześnie zrównoważonemu rozwojowi — unikający społecznych, zdrowotnych i ekologicznych wad farm przemysłowych.', rem: 'Art. 23 w praktyce chroni wieś, jakość żywności i środowisko przed skutkami rolnictwa przemysłowego.' },
+
+      // ================= ETAP 7: TEMAT 9 (34 pytania) =================
+      { id: 'T9-01', stage: 7, topic: 'Prawo przedsiębiorców', src: '9, sl. 5', q: 'Jaka jest najważniejsza ustawa normująca podejmowanie, wykonywanie i zakończenie działalności gospodarczej w Polsce?', opts: ['Kodeks spółek handlowych z 2000 r.', 'Ustawa z 30 marca 2018 r. — Prawo przedsiębiorców', 'Kodeks cywilny z 1964 r.', 'Ustawa o kształtowaniu ustroju rolnego z 2003 r.'], a: 1, exp: 'Najważniejszym aktem ogólnym jest ustawa z 30 marca 2018 r. — Prawo przedsiębiorców (w prezentacji oznaczana skrótem P.p.).', rem: 'Podstawa prawa gospodarczego = Prawo przedsiębiorców z 30 marca 2018 r.' },
+      { id: 'T9-02', stage: 7, topic: 'Skutki braku rejestracji', src: '9, sl. 7', q: 'Które z wymienionych następstw grozi za prowadzenie działalności gospodarczej bez wymaganej rejestracji?', opts: ['Wyłącznie upomnienie ustne z CEIDG bez kar', 'Wykroczenie (art. 60¹ § 1 K.w.: ograniczenie wolności lub grzywna), kary za naruszenie obowiązków przedsiębiorcy (np. UOKiK wobec influencerów), sankcje podatkowe oraz ZUS (grzywna i opłata do 100% nieopłaconych składek)', 'Unieważnienie wszystkich umów sprzedaży z mocy prawa', 'Wyłącznie odpowiedzialność dyscyplinarna'], a: 1, exp: 'Niezarejestrowany faktyczny przedsiębiorca nadal jest przedsiębiorcą i podlega karom wykroczeniowym, UOKiK (np. za nieoznaczanie płatnych promocji), podatkowym (nawet więzienie) i składkowym.', rem: 'Brak rejestracji nie zwalnia z obowiązków przedsiębiorcy, a dokłada sankcje wykroczeniowe, podatkowe i ZUS.' },
+      { id: 'T9-03', stage: 7, topic: 'Definicja DG (art. 3 P.p.)', src: '9, sl. 8, 14', q: 'Jakie cztery cechy musi spełniać łącznie działalność gospodarcza według art. 3 Prawa przedsiębiorców?', opts: ['Zarejestrowana, dochodowa, ciągła i wykonywana przez spółkę', 'Zorganizowana, zarobkowa, wykonywana we własnym imieniu i w sposób ciągły', 'Nieprzerwana, zyskowna, zawodowa i duża', 'Zorganizowana, nieopodatkowana, jednorazowa i odpłatna'], a: 1, exp: 'Niespełnienie choćby jednej cechy (np. brak zorganizowania mimo zarobku i ciągłości) sprawia, że działalność nie jest gospodarcza w świetle ustawy.', rem: 'Art. 3 P.p. (4 cechy łącznie): zorganizowana + zarobkowa + we własnym imieniu + ciągła.' },
+      { id: 'T9-04', stage: 7, topic: 'Zorganizowanie a rejestracja', src: '9, sl. 9–10', q: 'Jak wykład ocenia tezę, że o „zorganizowaniu” działalności świadczy dopiero samo zgłoszenie jej do ewidencji (CEIDG/KRS)?', opts: ['Uznaje ją za całkowicie prawdziwą i rozstrzygającą', 'Uznaje ją za nieprzekonującą — rejestracja jest wtórna wobec faktycznych działań organizacyjnych (np. biuro, magazyn, strona WWW, biznesplan)', 'Uznaje, że zorganizowanie wymaga wynajęcia co najmniej dwóch biur', 'Twierdzi, że tylko spółki mogą być zorganizowane'], a: 1, exp: 'Definicja w P.p. ma pozwolić ocenić przed rejestracją, czy planowane działania wymagają wpisu; rejestracja jest następstwem zorganizowania (choć wpisany podmiot formalnie jest przedsiębiorcą).', rem: 'Zorganizowanie to faktyczne przygotowanie do zarabiania na własny rachunek; rejestracja jest wtórna.' },
+      { id: 'T9-05', stage: 7, topic: 'Zarobkowość i własne imię', src: '9, sl. 11–12', q: 'Które twierdzenie o cechach „zarobkowa” i „we własnym imieniu” jest prawdziwe?', opts: ['Działalność jest zarobkowa tylko wtedy, gdy przynosi realny zysk księgowy', 'Działalność wyłącznie charytatywna jest gospodarcza, jeśli zatrudnia pracowników', 'Zarobkowa = nastawiona na dochód (nawet bez sukcesu); we własnym imieniu = samodzielność i ponoszenie ryzyka (dlatego pracownik oraz zleceniobiorca/wykonawca dzieła nie są przedsiębiorcami, a lekarz z prywatną praktyką tak)', 'Lekarka na etacie w publicznym szpitalu jest przedsiębiorcą z mocy prawa'], a: 2, exp: 'O zarobkowości decyduje cel (model biznesowy), a nie wynik. Pracownik i zatrudnieni na umowy cywilnoprawne („śmieciowe”) nie wykonują działalności we własnym imieniu.', rem: 'Liczy się cel zarobkowy (nie faktyczny zysk) oraz ponoszenie własnego ryzyka.' },
+      { id: 'T9-06', stage: 7, topic: 'Ciągłość i kazus najmu', src: '9, sl. 13–14', q: 'Który przypadek spełnia wymogi działalności gospodarczej zgodnie z przykładami z wykładu?', opts: ['Jednorazowa okazyjna odsprzedaż rzeczy z promocji z zyskiem', 'Prosty wynajem jednego mieszkania z comiesięczną wiadomością o czynszu na komunikatorze', 'Coroczna, sezonowa sprzedaż fajerwerków w każdej zimie oraz zorganizowany wynajem kilku mieszkań z podwykonawcą do sprzątania i obsługi płatności', 'Każde regularne osiąganie dochodu bez względu na brak zorganizowania'], a: 2, exp: '„Ciągły” obejmuje też działalność cykliczną/sezonową (fajerwerki co zimę). Najem jednego mieszkania bez organizacji nie jest DG — zorganizowany najem kilku już tak.', rem: 'Sezonowość = ciągłość; regularny zarobek bez zorganizowania nie jest działalnością gospodarczą.' },
+      { id: 'T9-07', stage: 7, topic: 'Definicja przedsiębiorcy', src: '9, sl. 15', q: 'Kim jest przedsiębiorca zgodnie z art. 4 ust. 1 Prawa przedsiębiorców?', opts: ['Wyłącznie osobą fizyczną wpisaną do CEIDG', 'Osobą fizyczną, osobą prawną lub jednostką organizacyjną bez osobowości prawnej, której odrębna ustawa przyznaje zdolność prawną, wykonującą działalność gospodarczą', 'Wyłącznie spółką z ograniczoną odpowiedzialnością lub akcyjną', 'Każdym wspólnikiem dowolnej spółki handlowej'], a: 1, exp: 'Definicja przedsiębiorcy jest wtórna wobec definicji działalności gospodarczej i obejmuje osoby fizyczne, prawne oraz tzw. ułomne osoby prawne prowadzące DG.', rem: 'Przedsiębiorca = każdy podmiot prawa (fiz., praw., ułomny) prowadzący działalność gospodarczą.' },
+      { id: 'T9-08', stage: 7, topic: 'Skrót i znaczenie MŚP', src: '9, sl. 17–18', q: 'Dlaczego w UE wyodrębniono sektor MŚP (nie MMŚP/MSP) i jaką część przedsiębiorców stanowi według Eurostatu?', opts: ['Aby nałożyć na nich wyższe podatki; stanowią ok. 45% firm', 'Aby ułatwić im dostęp do finansów, informacji i innowacji z powodu ograniczonych zasobów; stanowią ponad 99,8% (mikro+małe 98,9%, średnie 0,9%, duże 0,2%) i zatrudniają 2/3 sektora prywatnego', 'Wyłącznie dla statystyki rolnej; stanowią ok. 80% firm', 'Aby wykluczyć małe firmy z przetargów unijnych'], a: 1, exp: 'Poprawny skrót to MŚP (nie MSP ani MMŚP); niemal wszystkie firmy w UE należą do MŚP, a jedynie 0,2% przekracza próg średniego przedsiębiorcy.', rem: 'MŚP = ponad 99,8% przedsiębiorców w UE i 2/3 zatrudnienia w sektorze prywatnym.' },
+      { id: 'T9-09', stage: 7, topic: 'Progi MŚP — kryteria', src: '9, sl. 19', q: 'W jaki sposób stosuje się kryteria klasyfikacji do MŚP oraz co oznacza „obrót”?', opts: ['Wystarczy spełnić tylko kryterium zatrudnienia; obrót to zysk netto', 'Zatrudnienie średnioroczne ORAZ (roczny obrót LUB suma aktywów) z któregokolwiek z poprzednich 2 lat obrotowych; obrót to wpływy (sprzedaż + dotacje) pomniejszone o podatek dochodowy', 'Zatrudnienie na dzień 31 grudnia i wyłącznie kapitał zakładowy', 'Sumuje się zatrudnienie, obrót i aktywa z ostatnich 5 lat'], a: 1, exp: 'Kryteria zatrudnienia oraz obrotu/aktywów stosuje się łącznie (ale między obrotem a aktywami wystarczy jedno). Aktywa to zasoby majątkowe; pasywa — źródła ich finansowania (np. kredyt, kapitał zakładowy).', rem: 'MŚP: średnioroczne zatrudnienie + (obrót LUB aktywa) w jednym z 2 ostatnich lat obrotowych.' },
+      { id: 'T9-10', stage: 7, topic: 'Progi liczbowe MŚP', src: '9, sl. 20–23', q: 'Przedsiębiorca zatrudnia średniorocznie 80 pracowników, osiąga obrót 48 mln euro, a suma aktywów jego bilansu wynosi 46 mln euro (w obu ostatnich latach). Do której kategorii należy?', opts: ['Mały przedsiębiorca', 'Średni przedsiębiorca (bo zatrudnienie <250 oraz obrót nie przekracza 50 mln euro, choć aktywa przekraczają 43 mln euro)', 'Duży („pozostali”) — bo aktywa przekroczyły 43 mln euro', 'Mikroprzedsiębiorca'], a: 1, exp: 'Dla średniego: <250 pracowników ORAZ (obrót ≤50 mln € LUB aktywa ≤43 mln €). Ponieważ warunek jest alternatywą (obrót ≤50 mln € spełniony!), firma jest średnim przedsiębiorcą.', rem: 'Mikro: <10 / ≤2 mln €; Mały: <50 / ≤10 mln €; Średni: <250 / obrót ≤50 mln € lub aktywa ≤43 mln €.' },
+      { id: 'T9-11', stage: 7, topic: 'Przedsiębiorca vs przedsiębiorstwo (art. 55¹)', src: '9, sl. 25–26', q: 'Co w polskim prawie cywilnym oznacza „przedsiębiorstwo” (art. 55¹ K.c.)?', opts: ['Samego właściciela prowadzącego biznes', 'Wszystko, czego przedsiębiorca używa do prowadzenia DG (rzeczy, najem/dzierżawa, prawa niematerialne w tym know-how, pieniądze, wierzytelności, koncesje/zezwolenia)', 'Wyłącznie nazwę handlową nadaną przy rejestracji', 'Tylko spółkę kapitałową wpisaną do KRS'], a: 1, exp: 'W polskim prawie podmiot to „przedsiębiorca”, narzędzie/zbiór składników to „przedsiębiorstwo” (w tym firma, know-how, wierzytelności, uprawnienia publicznoprawne), a nazwa to „firma”.', rem: 'Przedsiębiorca = podmiot; przedsiębiorstwo = zorganizowany majątek/narzędzie; firma = nazwa.' },
+      { id: 'T9-12', stage: 7, topic: 'Firma przedsiębiorcy', src: '9, sl. 27–29', q: 'Która z poniższych firm (nazw) jest sformułowana zgodnie z prawem dla opisanego podmiotu?', opts: ['„Szybki Transport Spółka” — dla jednoosobowego przedsiębiorcy Jana Nowaka', '„Wolno i bezpiecznie sp. z o.o.” — w pełni fantazyjna firma dla spółki kapitałowej', '„Kowalska i Nowak” — dla spółki jawnej bez oznaczenia formy', '„Praktyka lekarska Alfa sp. z o.o.” — używanie cudzej łudząco podobnej firmy konkurenta'], a: 1, exp: 'Firma nie może wprowadzać w błąd (osoba fizyczna nie może użyć słowa „spółka”); cudza łudząco podobna firma to czyn nieuczciwej konkurencji (ustawa z 1993 r.); tylko spółki kapitałowe mogą mieć firmę w pełni fantazyjną z oznaczeniem rodzaju.', rem: 'W pełni fantazyjna firma (bez nazwisk) jest dozwolona wyłącznie dla spółek kapitałowych.' },
+      { id: 'T9-13', stage: 7, topic: 'Terminologia UE', src: '9, sl. 30', q: 'Czym w oficjalnych polskich wersjach aktów prawa UE zazwyczaj różni się termin „przedsiębiorstwo” (ang. undertaking) od polskiego prawa krajowego?', opts: ['W UE oznacza ono wyłącznie nieruchomości firmy', 'W UE oznacza polskiego „przedsiębiorcę” (podmiot), a na polski majątek mówi się np. „aktywa przedsiębiorstwa”', 'W UE oznacza nazwę handlową (firmę)', 'W UE nie istnieje żaden odpowiednik polskiego przedsiębiorcy'], a: 1, exp: 'Prawo unijne nie rozróżnia „przedsiębiorcy” i „przedsiębiorstwa” — undertaking (niem. Unternehmen, fr. entreprise) odpowiada polskiemu przedsiębiorcy.', rem: 'W prawie UE „przedsiębiorstwo” (undertaking) = polski „przedsiębiorca”.' },
+      { id: 'T9-14', stage: 7, topic: 'Formy organizacyjne i kryteria wyboru', src: '9, sl. 32–33', q: 'Który zestaw prawidłowo wymienia główne grupy form organizacyjnych prowadzenia DG w Polsce oraz kryteria ich wyboru?', opts: ['Wyłącznie JDG i spółki akcyjne; kryterium: tylko miejsce zamieszkania', 'JDG, spółka cywilna oraz spółki handlowe (osobowe i kapitałowe); kryteria m.in.: rozmiar, kapitał, kontrola, zysk/odpowiedzialność za długi, koszty i podatki', 'Spółka cywilna jako spółka kapitałowa oraz JDG jako osoba prawna', 'Wyłącznie 4 spółki osobowe bez JDG'], a: 1, exp: 'Spółki handlowe normuje K.s.h. (dzielą się na osobowe — ułomne osoby prawne, i kapitałowe — osoby prawne), JDG głównie P.p., a s.c. — K.c. (w istocie umowa).', rem: 'Główne formy: JDG, spółka cywilna (umowa), spółki osobowe (4) i kapitałowe (3).' },
+      { id: 'T9-15', stage: 7, topic: 'JDG — charakterystyka', src: '9, sl. 34–35', q: 'Czy osoba prowadząca jednoosobową działalność gospodarczą (JDG) może zatrudniać pracowników i jak odpowiada za długi?', opts: ['Nie może zatrudniać pracowników; odpowiada do 5000 zł', 'Może zatrudniać pracowników (status odnosi się do liczby przedsiębiorców, nie pracowników); odpowiada całym majątkiem osobistym; rejestruje się w CEIDG', 'Nie może używać elementów fantazyjnych w firmie', 'Rejestruje się w KRS i ma osobowość prawną'], a: 1, exp: 'JDG to najpopularniejsza forma (ponad 90% / ok. 2,5 mln w Polsce); firma musi zawierać nazwisko (mogą dojść elementy fantazyjne), cały zysk i pełna odpowiedzialność spoczywają na jednej osobie.', rem: 'JDG = 1 osoba (z możliwymi pracownikami), CEIDG, pełna odpowiedzialność osobista.' },
+      { id: 'T9-16', stage: 7, topic: 'Spółka cywilna', src: '9, sl. 36–37', q: 'Kto jest przedsiębiorcą w przypadku spółki cywilnej (art. 860–875 K.c.) i jaki jest jej status prawny?', opts: ['Sama spółka cywilna ma osobowość prawną i rejestruje się w KRS', 'Spółka cywilna jest ułomną osobą prawną z własnym majątkiem', 'Nie jest spółką, lecz umową — nie ma zdolności prawnej ani własnego majątku (współwłasność); przedsiębiorcami rejestrowanymi w CEIDG są wyłącznie wspólnicy', 'Spółki cywilne muszą mieć określoną przez K.s.h. firmę ze skrótem sp. c.'], a: 2, exp: 'W Polsce jest ok. 300 tys. s.c. (proste i tanie); przepisy nie normują jej firmy (skrót „s.c.” to praktyka), a wspólnicy odpowiadają majątkiem osobistym.', rem: 'Spółka cywilna = umowa bez podmiotowości prawnej; przedsiębiorcami są wspólnicy (CEIDG).' },
+      { id: 'T9-17', stage: 7, topic: 'Spółki osobowe — cechy wspólne', src: '9, sl. 38–39', q: 'Który zestaw zawiera dokładnie cztery polskie spółki osobowe i czy wspólnik takiej spółki staje się przez to przedsiębiorcą?', opts: ['Jawna, cywilna, komandytowa, partnerska; tak, staje się przedsiębiorcą', 'Jawna, komandytowa, partnerska, komandytowo-akcyjna; nie — przedsiębiorcą jest sama spółka (ułomna osoba prawna)', 'Jawna, komandytowa, z o.o., akcyjna; nie', 'Partnerska, prosta akcyjna, cywilna, jawna; tak'], a: 1, exp: 'Spółki osobowe to ułomne osoby prawne (mają zdolność prawną) — to spółka prowadzi działalność i jest przedsiębiorcą, nie osoba fizyczna będąca wspólnikiem.', rem: '4 osobowe (j., k., p., K.A.) = ułomne osoby prawne; to spółka, nie wspólnik, jest przedsiębiorcą.' },
+      { id: 'T9-18', stage: 7, topic: 'Spółka jawna — odpowiedzialność', src: '9, sl. 40–41', q: 'Na czym polega solidarna odpowiedzialność wspólników spółki jawnej za jej zobowiązania?', opts: ['Wierzyciel może żądać od każdego wspólnika wyłącznie równej części długu', 'Wierzyciel może żądać spłaty całej wierzytelności z majątku któregokolwiek ze wspólników (rozliczenia między wspólnikami nie są problemem wierzyciela)', 'Wspólnicy odpowiadają wyłącznie do wysokości wkładu jak w sp. z o.o.', 'Wspólnik odpowiada dopiero po rozwiązaniu spółki'], a: 1, exp: 'Sp. j. (ok. 30 tys. w Polsce) cechuje równość wspólników, możliwość prowadzenia spraw i reprezentacji przez każdego oraz pełna solidarna odpowiedzialność majątkiem osobistym.', rem: 'Solidarna odpowiedzialność = wierzyciel może ściągnąć cały dług od wybranego jednego wspólnika.' },
+      { id: 'T9-19', stage: 7, topic: 'Spółka jawna — firma', src: '9, sl. 29, 40', q: 'Janina Kowalska i Jan Nowak tworzą spółkę jawną. Jakie jest minimalne, zgodne z prawem brzmienie jej firmy (art. 24 § 1 K.s.h.)?', opts: ['„Szybki Przewóz sp. j.” (bez żadnego nazwiska)', '„Kowalska i Nowak” (bez oznaczenia rodzaju spółki)', '„Kowalska spółka jawna” albo „Nowak sp. j.” (nazwisko min. jednego wspólnika + oznaczenie formy)', '„Kowalska i partnerzy”'], a: 2, exp: 'Firma spółki jawnej wymaga nazwiska przynajmniej jednego wspólnika oraz pełnego lub skróconego oznaczenia rodzaju (spółka jawna / sp. j.), do czego można dodać elementy fantazyjne.', rem: 'Firma sp. j. = min. 1 nazwisko wspólnika + „spółka jawna” / „sp. j.”.' },
+      { id: 'T9-20', stage: 7, topic: 'Spółka komandytowa — role', src: '9, sl. 42–43', q: 'Czym różni się komplementariusz od komandytariusza w spółce komandytowej?', opts: ['Komplementariusz nie zarządza i odpowiada do sumy komandytowej; komandytariusz zarządza i odpowiada całym majątkiem', 'Komplementariusz prowadzi sprawy, reprezentuje i odpowiada całym majątkiem osobistym; komandytariusz odpowiada tylko do sumy komandytowej i nie prowadzi spraw ani nie reprezentuje spółki', 'Obaj mają identyczne prawa i odpowiedzialność', 'W spółce komandytowej wystarczy jeden komplementariusz bez komandytariusza'], a: 1, exp: 'Nazwa wywodzi się od francuskiego commanditer (finansować): inwestor-komandytariusz ma ograniczoną odpowiedzialność (suma komandytowa), ale płaci za to brakiem wpływu na zarządzanie.', rem: 'Komplementariusz = władza + pełna odpowiedzialność; komandytariusz = brak władzy + suma komandytowa.' },
+      { id: 'T9-21', stage: 7, topic: 'Nazwisko komandytariusza w firmie', src: '9, sl. 44', q: 'Co dzieje się, jeżeli do firmy spółki komandytowej zostanie wpisane nazwisko komandytariusza?', opts: ['Komandytariusz uzyskuje prawo reprezentowania spółki jak komplementariusz', 'Nic się nie zmienia — dalej odpowiada tylko do sumy komandytowej', 'Dla ochrony wierzycieli komandytariusz staje się odpowiedzialny majątkiem osobistym jak komplementariusz, lecz NIE zyskuje prawa prowadzenia spraw ani reprezentacji', 'Sąd rejestrowy z urzędu przekształca spółkę w jawną'], a: 2, exp: 'Kontrahenci mają prawo sądzić, że osoba w firmie spółki ręczy za jej długi, więc ustawa obarcza komandytariusza pełną odpowiedzialnością bez żadnych nowych uprawnień.', rem: 'Nazwisko komandytariusza w firmie = pełna odpowiedzialność majątkowa bez prawa zarządzania.' },
+      { id: 'T9-22', stage: 7, topic: 'Spółka partnerska', src: '9, sl. 45–46', q: 'Które stwierdzenie o spółce partnerskiej (niszowa, ok. 2,5 tys. w Polsce) jest prawdziwe?', opts: ['Może ją założyć każdy przedsiębiorca z branży handlowej', 'Jest dla wolnych zawodów (np. adwokat, lekarz, doradca podatkowy, pielęgniarka); partner odpowiada indywidualnie za własne błędy zawodowe, solidarnie za sprawy ogólne, można też powołać zarząd z zewnątrz', 'Nie wolno w niej powoływać profesjonalnego zarządu', 'Wszyscy partnerzy odpowiadają solidarnie za błędy medyczne jednego z lekarzy'], a: 1, exp: 'Firma wymaga nazwiska min. 1 partnera oraz „i partner”/„i partnerzy” albo „spółka partnerska”/„sp. p.”. Odpowiedzialność zawodowa jest indywidualna, a ogólna (najem, biuro) — solidarna.', rem: 'Spółka partnerska = wolne zawody + brak odpowiedzialności za cudze błędy zawodowe + opcjonalny zarząd.' },
+      { id: 'T9-23', stage: 7, topic: 'Spółka komandytowo-akcyjna', src: '9, sl. 47', q: 'Czym spółka komandytowo-akcyjna (S.K.A.) różni się jednocześnie od spółki komandytowej i spółki akcyjnej?', opts: ['Zamiast komplementariuszy występują partnerzy', 'Zamiast komandytariuszy są w niej akcjonariusze (łatwiejszy kapitał przez emisję akcji), a sprawy prowadzi nieodwoływalny komplementariusz zamiast odwoływalnego zarządu', 'Akcjonariusze odpowiadają całym majątkiem osobistym', 'Jest najczęściej wybieraną spółką w Polsce (ponad 600 tys.)'], a: 1, exp: 'S.K.A. to najbardziej skomplikowana spółka osobowa (<4 tys. w Polsce); firma musi zawierać nazwisko min. jednego komplementariusza i oznaczenie S.K.A. (lub pełną nazwę).', rem: 'S.K.A. = nieodwoływalny komplementariusz + akcjonariusze finansujący kapitał przez emisję akcji.' },
+      { id: 'T9-24', stage: 7, topic: 'Spółki kapitałowe — istota', src: '9, sl. 48–49', q: 'Jakie są wspólne cechy wszystkich spółek kapitałowych?', opts: ['Brak osobowości prawnej i osobiste prowadzenie spraw przez każdego wspólnika', 'Osobowość prawna, rejestracja w KRS, brak odpowiedzialności wspólników majątkiem osobistym, prowadzenie spraw przez zarząd (lub radę dyrektorów w P.S.A.) oraz możliwość w pełni fantazyjnej firmy', 'Brak możliwości powierzenia zarządzania profesjonalistom', 'Rejestracja wyłącznie w CEIDG'], a: 1, exp: 'Rola wspólnika/akcjonariusza może się ograniczyć do wniesienia kapitału; bez zasiadania w zarządzie lub prokury nie może on reprezentować spółki.', rem: 'Spółki kapitałowe mają osobowość prawną, KRS, zarząd i chronią majątek osobisty wspólników.' },
+      { id: 'T9-25', stage: 7, topic: 'Spółka z o.o.', src: '9, sl. 50–51', q: 'Jaki jest minimalny kapitał zakładowy sp. z o.o., kto wybiera jej zarząd i czy rada nadzorcza jest obowiązkowa?', opts: ['Min. 100 000 zł; wybiera rada nadzorcza; rada obowiązkowa', 'Min. 5 000 zł; zarząd wybiera zgromadzenie wspólników; rada nadzorcza jest możliwa, ale nieobowiązkowa', 'Min. 1 zł; zarząd wybiera sąd rejestrowy', 'Min. 50 000 zł; może wchodzić na giełdę'], a: 1, exp: 'Sp. z o.o. to 2. najczęstsza forma w Polsce (ok. 600 tys. z ok. 700 tys. spółek handlowych); nie ma dostępu do giełdy, a zgromadzenie wspólników (min. raz w roku) decyduje m.in. o zarządzie i dywidendzie.', rem: 'Sp. z o.o.: min. 5 000 zł, brak giełdy, zgromadzenie wspólników wybiera zarząd, RN opcjonalna.' },
+      { id: 'T9-26', stage: 7, topic: 'Spółka akcyjna (S.A.)', src: '9, sl. 52', q: 'Czym pod względem kapitału i wyboru zarządu różni się spółka akcyjna (S.A.) od sp. z o.o.?', opts: ['Kapitał zakładowy min. 5 000 zł; zarząd wybiera walne zgromadzenie', 'Kapitał zakładowy min. 100 000 zł, dostęp do giełdy, obowiązkowa rada nadzorcza i to właśnie ONA wybiera zarząd (nie walne zgromadzenie)', 'Nie ma walnego zgromadzenia akcjonariuszy', 'W walnym zgromadzeniu każdy akcjonariusz ma zawsze po 1 głosie niezależnie od liczby akcji'], a: 1, exp: 'S.A. nadaje się do wielkiego biznesu (ok. 9 tys. w Polsce). Walne zgromadzenie zatwierdza sprawozdanie, udziela absolutorium i decyduje o dywidendzie; zarząd powołuje odrębna, obowiązkowa rada nadzorcza.', rem: 'S.A.: min. 100 000 zł, giełda, obowiązkowa RN wybierająca zarząd.' },
+      { id: 'T9-27', stage: 7, topic: 'Prosta spółka akcyjna (P.S.A.)', src: '9, sl. 53–54', q: 'Który zestaw cech wyróżnia prostą spółkę akcyjną (obowiązującą od 2021 r., ok. 2,5 tys. w Polsce)?', opts: ['Kapitał zakładowy min. 100 000 zł i zakaz obejmowania akcji za pracę', 'Brak kapitału zakładowego — kapitał akcyjny min. 1 zł; akcje można obejmować za pracę lub usługi; zamiast zarządu i RN można powołać jedną radę dyrektorów', 'Brak osobowości prawnej i rejestracja w CEIDG', 'Obowiązkowa rada nadzorcza jak w S.A.'], a: 1, exp: 'P.S.A. pomyślano dla startupów (równoważenie interesów pomysłodawców i inwestorów), łatwa do założenia i likwidacji, choć szczegółowe przepisy są skomplikowane.', rem: 'P.S.A. = kapitał akcyjny min. 1 zł + akcje za pracę/usługi + opcjonalna rada dyrektorów.' },
+      { id: 'T9-28', stage: 7, topic: 'Jednoosobowe spółki kapitałowe', src: '9, sl. 55–56', q: 'Dlaczego pod koniec XX wieku współczesne prawa dopuściły tworzenie jednoosobowych spółek kapitałowych?', opts: ['Aby wyeliminować jednoosobową działalność gospodarczą', 'Aby zachęcić do samodzielnego biznesu bez ryzykowania majątkiem osobistym oraz ustanowić przejrzyste reguły i obowiązki informacyjne chroniące wierzycieli', 'Aby ukryć tożsamość jedynego wspólnika przed kontrahentami', 'Aby uniknąć płacenia podatków'], a: 1, exp: 'Celem spółki jednoosobowej (w odróżnieniu od wieloosobowych) jest redukcja odpowiedzialności majątkowej; chroni się wierzycieli m.in. obowiązkiem ujawniania jej jednoosobowego charakteru.', rem: 'Jednoosobowa spółka kapitałowa ogranicza ryzyko osobiste przy obowiązku jawności tego statusu.' },
+      { id: 'T9-29', stage: 7, topic: 'Wspólnicy będący osobami prawnymi', src: '9, sl. 57', q: 'Jakie połączenie jest JEDYNYM niedopuszczalnym ograniczeniem wskazanym na slajdzie 57 oraz co oznacza firma „Fantazja sp. z o.o. sp. k.”?', opts: ['Spółka nie może być wspólnikiem innej spółki', 'Niedopuszczalne jest, by jedynym wspólnikiem spółki kapitałowej była jednoosobowa sp. z o.o.; firma oznacza, że sp. z o.o. jest komplementariuszem w sp. k.', 'Niedopuszczalne jest, by sp. z o.o. była komplementariuszem w sp. k.', 'Wspólnikiem s.c. może być tylko osoba fizyczna'], a: 1, exp: 'Wspólnikiem każdej spółki może być inna spółka (osoba prawna lub ułomna) — poza zakazem jednoosobowej sp. z o.o. jako jedynego wspólnika spółki kapitałowej.', rem: 'Sp. z o.o. może być wspólnikiem (np. komplementariuszem sp. k.), ale jednoosobowa sp. z o.o. nie może być jedynym wspólnikiem spółki kapitałowej.' },
+      { id: 'T9-30', stage: 7, topic: 'Działalność nieewidencjonowana — warunki', src: '9, sl. 59–60', q: 'Jakie warunki z art. 5 ust. 1 P.p. musi spełnić działalność nieewidencjonowana i kogo dotyczy?', opts: ['Dowolna osoba prawna z zyskiem do 50% płacy minimalnej miesięcznie', 'Wyłącznie osoba fizyczna, przychód należny w żadnym kwartale nie przekracza 225% min. wynagrodzenia (w 2026 r. z 4806 zł = 10 813,50 zł) i przez ostatnie 60 miesięcy nie prowadziła DG', 'Osoba fizyczna z faktycznym wpływem gotówki do 100% płacy minimalnej rocznie', 'Osoba fizyczna zwolniona nawet z podatku dochodowego'], a: 1, exp: 'Nie jest uznawana za DG (brak rejestracji, ale podatek dochodowy trzeba rozliczać!). Liczy się przychód należny (nawet jeszcze niewypłacony); przekroczenie limitu = z mocy prawa DG (powrót po 60 miesiącach).', rem: 'Nieewidencjonowana: tylko os. fiz., przychód należny ≤225% min. wynagr./kwartał, 60 mies. bez DG, podatek PIT tak.' },
+      { id: 'T9-31', stage: 7, topic: 'Rolnik indywidualny (ustawa z 2003 r.)', src: '9, sl. 63', q: 'Jakie trzy kryteria łącznie musi spełniać rolnik indywidualny (ustawa z 2003 r.)?', opts: ['Gospodarstwo ≤100 ha, studia rolnicze, 10 lat zamieszkania', 'Samodzielne prowadzenie gospodarstwa ≤300 ha (właściciel, użytkownik wieczysty, dzierżawca lub posiadacz samoistny z art. 339 K.c.), kwalifikacje rolnicze (wykształcenie lub staż, w tym praca domowników) i ≥5 lat zamieszkania w gminie z częścią gospodarstwa', 'Gospodarstwo ≤50 ha i wpis do CEIDG', 'Praca na etacie poza rolnictwem i brak domowników'], a: 1, exp: 'Wliczenie pracy domowników w gospodarstwie do stażu rolniczego sprawia, że status rolnika indywidualnego przechodzi na pomagających członków rodziny.', rem: 'Rolnik indywidualny: ≤300 ha + kwalifikacje/staż domowników + ≥5 lat w gminie.' },
+      { id: 'T9-32', stage: 7, topic: 'Wyłączenia rolnicze (1–2)', src: '9, sl. 65–66', q: 'Co obejmuje tradycyjna działalność rolnicza i agroturystyka wyłączone spod przepisów Prawa przedsiębiorców?', opts: ['Uprawy, chów/hodowlę, ogrodnictwo, warzywnictwo, leśnictwo, rybactwo śródlądowe oraz wynajem pokoi, sprzedaż domowych posiłków i inne usługi dla turystów w gospodarstwach przez rolników', 'Wyłącznie uprawę zboża bez hodowli zwierząt', 'Otwarcie sieci hoteli w mieście przez spółkę rolną', 'Wyłącznie działalność charytatywną na wsi'], a: 0, exp: 'Ustawodawca realizuje art. 23 Konstytucji, wspierając dywersyfikację działalności rolników prowadzących tradycyjną działalność rolniczą (w tym agroturystykę).', rem: 'Spod P.p. wyłączone są tradycyjna produkcja rolna i agroturystyka w gospodarstwie.' },
+      { id: 'T9-33', stage: 7, topic: 'Winiarstwo rolników', src: '9, sl. 67', q: 'Poniżej jakiego rocznego limitu produkcja wina przez rolnika z własnych winogron jest wyłączona spod przepisów Prawa przedsiębiorców?', opts: ['10 hektolitrów (1 000 litrów)', '100 hektolitrów (10 000 litrów)', '1 000 hektolitrów (100 000 litrów) — bo tyle wynosi limit drobnych producentów', '500 hektolitrów (50 000 litrów)'], a: 1, exp: 'Wyłączenie z P.p. dotyczy produkcji mniej niż 100 hektolitrów (10 000 l) wina rocznie z własnych winogron; 1000 hl to próg „drobnego producenta” w ustawie o wyrobach winiarskich (nie mylić!).', rem: 'Wyłączenie z P.p. = <100 hl (10 000 l) wina z własnych winogron rocznie.' },
+      { id: 'T9-34', stage: 7, topic: 'Sprzedaż przetworzonych produktów', src: '9, sl. 68–69', q: 'Które działanie rolnika SPOWODUJE utratę wyłączenia spod Prawa przedsiębiorców przy sprzedaży przetworzonych produktów roślinnych/zwierzęcych?', opts: ['Prowadzenie ewidencji sprzedaży', 'Dodanie kupionego cukru stanowiącego 30% gotowego dżemu z własnych owoców', 'Sprzedaż na targowisku z pomocą nieodpłatnych domowników', 'Sprzedaż przetworów bezpośrednio do hurtowni, sklepu lub restauracji (albo we własnym sklepie poza gospodarstwem, lub przy zatrudnieniu na umowę)'], a: 3, exp: 'Pięć warunków łącznie: sposób inny niż przemysłowy, NIE dla podmiotów pozarolniczych (hurtownie/sklepy/restauracje), brak zatrudnionych na umowę (o pracę/zlecenia/o dzieło), sprzedaż w gospodarstwie lub miejscu przeznaczonym do handlu (targowisko — nie własny sklep w mieście), ewidencja sprzedaży i ≥50% z własnej uprawy/hodowli.', rem: 'Sprzedaż przetworów rolnych bez P.p.: 5 warunków łącznie (m.in. ≥50% własnego surowca, bez B2B i bez umów pracowniczych).' }
+    ];
+
+    /* =====================================================================
+       2. SILNIK APLIKACJI (Zarządzanie stanem, storage, przetasowanie)
+       ===================================================================== */
+
+    const STORAGE_KEY = 'podstawy_prawa_trening_v1';
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    class StorageAdapter {
+      constructor(key) {
+        this.key = key;
+        this.memory = null;
+        this.available = this._test();
+      }
+      _test() {
+        try {
+          const testKey = '__pp_test__';
+          localStorage.setItem(testKey, '1');
+          localStorage.removeItem(testKey);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+      load() {
+        if (!this.available) return this.memory;
+        try {
+          const raw = localStorage.getItem(this.key);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          return this.memory;
+        }
+      }
+      save(data) {
+        this.memory = data;
+        if (!this.available) return;
+        try {
+          localStorage.setItem(this.key, JSON.stringify(data));
+        } catch (e) {
+          this.available = false;
+        }
+      }
+    }
+
+    class QuizApp {
+      constructor() {
+        this.storage = new StorageAdapter(STORAGE_KEY);
+        const saved = this.storage.load();
+        this.state = {
+          theme: saved?.theme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
+          importedQuestions: Array.isArray(saved?.importedQuestions) ? saved.importedQuestions : [],
+          stageResults: saved?.stageResults || {}, // { [stageId]: { last, best, attempts } }
+          mistakes: saved?.mistakes || {},         // { [questionId]: count }
+          activeSession: saved?.activeSession || null,
+          lastReport: saved?.lastReport || null,
+          view: 'stages',
+          showCorrectInReport: false
+        };
+        this.applyTheme();
+        if (!this.storage.available) {
+          document.getElementById('storage-banner').classList.remove('hidden');
+        }
+        this.render();
+      }
+
+      getAllQuestions() {
+        return [...BASE_QUESTIONS, ...this.state.importedQuestions];
+      }
+
+      getQuestionById(id) {
+        return this.getAllQuestions().find(q => q.id === id) || null;
+      }
+
+      persist() {
+        this.storage.save({
+          theme: this.state.theme,
+          importedQuestions: this.state.importedQuestions,
+          stageResults: this.state.stageResults,
+          mistakes: this.state.mistakes,
+          activeSession: this.state.activeSession,
+          lastReport: this.state.lastReport
+        });
+      }
+
+      applyTheme() {
+        const root = document.documentElement;
+        if (this.state.theme === 'dark') {
+          root.classList.add('dark');
+        } else {
+          root.classList.remove('dark');
+        }
+      }
+
+      toggleTheme() {
+        this.state.theme = this.state.theme === 'dark' ? 'light' : 'dark';
+        this.applyTheme();
+        this.persist();
+      }
+
+      showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(this._toastTimer);
+        this._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+      }
+
+      navigate(view) {
+        this.state.view = view;
+        this.render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Budowa sesji z przetasowaniem opcji A–D i mapowaniem poprawnego indeksu
+      buildSessionItems(questions, shouldShuffleQuestions, shouldShuffleOptions) {
+        const list = shouldShuffleQuestions ? shuffleArray(questions) : questions.slice();
+        return list.map(q => {
+          const order = shouldShuffleOptions ? shuffleArray([0, 1, 2, 3]) : [0, 1, 2, 3];
+          const mappedCorrect = order.indexOf(q.a);
+          return {
+            id: q.id,
+            optionOrder: order,
+            mappedCorrect: mappedCorrect
+          };
+        });
+      }
+
+      startStage(stageId) {
+        const all = this.getAllQuestions();
+        const stage = STAGES.find(s => s.id === stageId);
+        if (!stage) return;
+
+        const pool = stage.isMixed ? all : all.filter(q => q.stage === stageId);
+        if (pool.length === 0) {
+          this.showToast('Brak pytań dla tego etapu.');
+          return;
+        }
+
+        const shuffleQ = Boolean(stage.isMixed);
+        const shuffleOpts = true;
+        const items = this.buildSessionItems(pool, shuffleQ, shuffleOpts);
+
+        this.state.activeSession = {
+          mode: 'stage',
+          stageId: stageId,
+          title: `${stage.label} — ${stage.title}`,
+          isRetry: false,
+          retryRound: 0,
+          items: items,
+          answers: {}, // { [qId]: selectedDisplayedOptionIndex (0..3) }
+          currentIndex: 0,
+          submitted: false,
+          startedAt: Date.now()
+        };
+        this.state.view = 'quiz';
+        this.state.showCorrectInReport = false;
+        this.persist();
+        this.render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      resumeSession() {
+        if (!this.state.activeSession || this.state.activeSession.submitted) return;
+        this.state.view = 'quiz';
+        this.render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      startRetryFromReport() {
+        const rep = this.state.lastReport;
+        if (!rep || !rep.wrongIds || rep.wrongIds.length === 0) return;
+        const all = this.getAllQuestions();
+        const pool = rep.wrongIds.map(id => all.find(q => q.id === id)).filter(Boolean);
+        if (pool.length === 0) return;
+
+        const items = this.buildSessionItems(pool, true, true);
+        const nextRound = (rep.retryRound || 0) + 1;
+
+        this.state.activeSession = {
+          mode: 'retry',
+          stageId: rep.stageId,
+          title: `Powtórka błędnych pytań (runda ${nextRound}) — ${rep.baseTitle}`,
+          baseTitle: rep.baseTitle,
+          isRetry: true,
+          retryRound: nextRound,
+          items: items,
+          answers: {},
+          currentIndex: 0,
+          submitted: false,
+          startedAt: Date.now()
+        };
+        this.state.view = 'quiz';
+        this.state.showCorrectInReport = false;
+        this.persist();
+        this.render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      selectOption(displayedOptIndex) {
+        const sess = this.state.activeSession;
+        if (!sess || sess.submitted) return;
+        const item = sess.items[sess.currentIndex];
+        sess.answers[item.id] = displayedOptIndex;
+        this.persist();
+        this.renderQuiz();
+      }
+
+      goToQuestion(index) {
+        const sess = this.state.activeSession;
+        if (!sess) return;
+        if (index >= 0 && index < sess.items.length) {
+          sess.currentIndex = index;
+          this.persist();
+          this.renderQuiz();
+        }
+      }
+
+      prevQuestion() {
+        const sess = this.state.activeSession;
+        if (sess && sess.currentIndex > 0) this.goToQuestion(sess.currentIndex - 1);
+      }
+
+      nextQuestion() {
+        const sess = this.state.activeSession;
+        if (sess && sess.currentIndex < sess.items.length - 1) this.goToQuestion(sess.currentIndex + 1);
+      }
+
+      getUnansweredCount() {
+        const sess = this.state.activeSession;
+        if (!sess) return 0;
+        let count = 0;
+        for (const item of sess.items) {
+          if (sess.answers[item.id] === undefined) count++;
+        }
+        return count;
+      }
+
+      requestFinishStage() {
+        const sess = this.state.activeSession;
+        if (!sess || sess.submitted) return;
+        const unanswered = this.getUnansweredCount();
+        if (unanswered > 0) {
+          this.openModal(`
+            <h2 class="text-lg font-bold text-stone-900 dark:text-stone-100 mb-2">Czy na pewno zakończyć etap?</h2>
+            <p class="text-sm text-stone-600 dark:text-stone-300 mb-5">
+              Pozostało <strong class="text-amberwarm-600 dark:text-amber-400">${unanswered}</strong> ${unanswered === 1 ? 'pytanie' : (unanswered < 5 ? 'pytania' : 'pytań')} bez odpowiedzi. Pytania pominięte zostaną potraktowane jako wymagające powtórki.
+            </p>
+            <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-2">
+              <button onclick="app.closeModal()" class="px-4 py-2.5 rounded-xl border border-paper-300 dark:border-stone-700 text-sm font-medium hover:bg-paper-100 dark:hover:bg-stone-800">
+                Wróć do pytań
+              </button>
+              <button onclick="app.closeModal(); app.finalizeStage();" class="px-4 py-2.5 rounded-xl bg-forest-700 text-paper-50 text-sm font-semibold hover:bg-forest-800">
+                Zakończ mimo to
+              </button>
+            </div>
+          `);
+        } else {
+          this.finalizeStage();
+        }
+      }
+
+      finalizeStage() {
+        const sess = this.state.activeSession;
+        if (!sess || sess.submitted) return; // Zabezpieczenie przed wielokrotnym naliczeniem
+        sess.submitted = true;
+
+        const details = [];
+        const wrongIds = [];
+        let correctCount = 0;
+        let wrongCount = 0;
+        let unansweredCount = 0;
+
+        for (const item of sess.items) {
+          const qObj = this.getQuestionById(item.id);
+          if (!qObj) continue;
+          const userDisplayedIdx = sess.answers[item.id];
+          const isUnanswered = userDisplayedIdx === undefined;
+          const isCorrect = !isUnanswered && userDisplayedIdx === item.mappedCorrect;
+
+          if (isUnanswered) {
+            unansweredCount++;
+            wrongIds.push(item.id);
+            this.state.mistakes[item.id] = (this.state.mistakes[item.id] || 0) + 1;
+          } else if (isCorrect) {
+            correctCount++;
+          } else {
+            wrongCount++;
+            wrongIds.push(item.id);
+            this.state.mistakes[item.id] = (this.state.mistakes[item.id] || 0) + 1;
+          }
+
+          details.push({
+            id: item.id,
+            q: qObj.q,
+            topic: qObj.topic,
+            src: qObj.src,
+            exp: qObj.exp,
+            rem: qObj.rem,
+            status: isUnanswered ? 'unanswered' : (isCorrect ? 'correct' : 'wrong'),
+            userLetter: isUnanswered ? null : LETTERS[userDisplayedIdx],
+            userText: isUnanswered ? 'Brak odpowiedzi' : qObj.opts[item.optionOrder[userDisplayedIdx]],
+            correctLetter: LETTERS[item.mappedCorrect],
+            correctText: qObj.opts[item.optionOrder[item.mappedCorrect]]
+          });
+        }
+
+        const total = sess.items.length;
+        const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+        // Zapisz wynik etapu (nie kasuje wcześniejszych wyników, nie nadpisuje pełnego wyniku rundą powtórkową)
+        if (!sess.isRetry && sess.stageId) {
+          const prev = this.state.stageResults[sess.stageId] || { last: null, best: 0, attempts: 0 };
+          this.state.stageResults[sess.stageId] = {
+            last: pct,
+            best: Math.max(prev.best || 0, pct),
+            attempts: (prev.attempts || 0) + 1,
+            lastCorrect: correctCount,
+            lastTotal: total,
+            updatedAt: Date.now()
+          };
+        }
+
+        this.state.lastReport = {
+          stageId: sess.stageId,
+          baseTitle: sess.baseTitle || sess.title,
+          title: sess.title,
+          isRetry: sess.isRetry,
+          retryRound: sess.retryRound || 0,
+          total,
+          correctCount,
+          wrongCount,
+          unansweredCount,
+          pct,
+          wrongIds,
+          details,
+          finishedAt: Date.now()
+        };
+
+        this.state.activeSession = null;
+        this.state.view = 'report';
+        this.state.showCorrectInReport = false;
+        this.persist();
+        this.render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      openImportModal() {
+        this.openModal(`
+          <h2 class="text-lg font-bold text-stone-900 dark:text-stone-100 mb-2">Importuj JSON z kolejną częścią pytań</h2>
+          <p class="text-xs text-stone-600 dark:text-stone-300 mb-3">
+            Wklej tablicę JSON obiektów w formacie: <code>[{"id":"T1-01","stage":1,"topic":"...","src":"...","q":"...","opts":["A","B","C","D"],"a":0,"exp":"...","rem":"..."}]</code>. Zaimportowane pytania zostaną dołączone do lokalnej bazy.
+          </p>
+          <textarea id="json-import-input" rows="7" placeholder='[{"id":"T1-01","stage":1,"topic":"...","src":"...","q":"...","opts":["...","...","...","..."],"a":0,"exp":"...","rem":"..."}]' class="w-full p-3 rounded-xl border border-paper-300 dark:border-stone-700 bg-paper-50 dark:bg-graphite-900 text-xs font-mono text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-forest-700 mb-4"></textarea>
+          <div id="json-import-error" class="hidden text-xs text-red-700 dark:text-red-400 mb-3"></div>
+          <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-2">
+            <button onclick="app.closeModal()" class="px-4 py-2 rounded-xl border border-paper-300 dark:border-stone-700 text-sm font-medium">Anuluj</button>
+            <button onclick="app.handleImportJSON()" class="px-4 py-2 rounded-xl bg-forest-700 text-paper-50 text-sm font-semibold hover:bg-forest-800">Importuj pytania</button>
+          </div>
+        `);
+      }
+
+      handleImportJSON() {
+        const input = document.getElementById('json-import-input');
+        const errEl = document.getElementById('json-import-error');
+        errEl.classList.add('hidden');
+        try {
+          const parsed = JSON.parse(input.value.trim());
+          if (!Array.isArray(parsed) || parsed.length === 0) {
+            throw new Error('Dane muszą być niepustą tablicą JSON.');
+          }
+          const valid = [];
+          for (const item of parsed) {
+            if (!item.id || !item.q || !Array.isArray(item.opts) || item.opts.length !== 4 || typeof item.a !== 'number' || item.a < 0 || item.a > 3) {
+              throw new Error('Każde pytanie musi mieć pola: id, q, opts (dokładnie 4 elementy) oraz a (0–3).');
+            }
+            valid.push({
+              id: String(item.id),
+              stage: Number(item.stage) || 1,
+              topic: String(item.topic || 'Temat uzupełniający'),
+              src: String(item.src || 'Import JSON'),
+              q: String(item.q),
+              opts: item.opts.map(String),
+              a: item.a,
+              exp: String(item.exp || ''),
+              rem: String(item.rem || '')
+            });
+          }
+          const existingIds = new Set(this.getAllQuestions().map(q => q.id));
+          let added = 0;
+          for (const q of valid) {
+            if (!existingIds.has(q.id)) {
+              this.state.importedQuestions.push(q);
+              added++;
+            }
+          }
+          this.persist();
+          this.closeModal();
+          this.showToast(`Zaimportowano ${added} nowych pytań.`);
+          this.render();
+        } catch (e) {
+          errEl.textContent = e.message || 'Nieprawidłowy format JSON.';
+          errEl.classList.remove('hidden');
+        }
+      }
+
+      openModal(html) {
+        document.getElementById('modal-box').innerHTML = html;
+        document.getElementById('modal-overlay').classList.remove('hidden');
+      }
+
+      closeModal() {
+        document.getElementById('modal-overlay').classList.add('hidden');
+      }
+
+      /* =====================================================================
+         3. RENDEROWANIE WIDOKÓW
+         ===================================================================== */
+
+      updateNavActive() {
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          const target = btn.getAttribute('data-nav');
+          const active = (this.state.view === target) || (this.state.view === 'quiz' && target === 'stages') || (this.state.view === 'report' && target === 'stages');
+          if (active) {
+            btn.className = 'nav-btn px-3 py-2 rounded-xl text-sm font-semibold whitespace-nowrap bg-forest-700 text-paper-50 transition-colors';
+          } else {
+            btn.className = 'nav-btn px-3 py-2 rounded-xl text-sm font-medium whitespace-nowrap text-stone-700 dark:text-stone-300 hover:bg-paper-200 dark:hover:bg-stone-800 transition-colors';
+          }
+        });
+        const totalQ = this.getAllQuestions().length;
+        const footerInfo = document.getElementById('footer-db-info');
+        if (footerInfo) footerInfo.textContent = `Baza pytań: ${totalQ} pytań`;
+      }
+
+      render() {
+        this.updateNavActive();
+        if (this.state.view === 'stages') this.renderStages();
+        else if (this.state.view === 'quiz') this.renderQuiz();
+        else if (this.state.view === 'report') this.renderReport();
+        else if (this.state.view === 'stats') this.renderStats();
+        else if (this.state.view === 'audit') this.renderAudit();
+      }
+
+      renderStages() {
+        const root = document.getElementById('app-root');
+        const allQ = this.getAllQuestions();
+        const hasActive = this.state.activeSession && !this.state.activeSession.submitted;
+
+        const resumeBanner = hasActive ? `
+          <div class="mb-6 p-4 sm:p-5 rounded-2xl bg-amberwarm-100/80 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wide text-amberwarm-600 dark:text-amber-400">Nierozwiązana sesja</div>
+              <div class="text-base font-bold text-stone-900 dark:text-stone-100 mt-0.5">${escapeHtml(this.state.activeSession.title)}</div>
+              <div class="text-xs text-stone-700 dark:text-stone-300 mt-1">
+                Pytanie ${this.state.activeSession.currentIndex + 1} z ${this.state.activeSession.items.length} · Bez odpowiedzi: ${this.getUnansweredCount()}
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="app.resumeSession()" class="px-4 py-2.5 rounded-xl bg-forest-700 text-paper-50 text-sm font-semibold hover:bg-forest-800 transition-colors">
+                Wznów sesję
+              </button>
+            </div>
+          </div>
+        ` : '';
+
+        const cardsHtml = STAGES.map(stage => {
+          const count = stage.isMixed ? allQ.length : allQ.filter(q => q.stage === stage.id).length;
+          const res = this.state.stageResults[stage.id];
+          const badgeHtml = res ? `
+            <div class="flex items-center gap-2 text-xs font-medium">
+              <span class="px-2.5 py-1 rounded-lg bg-paper-100 dark:bg-stone-800 text-stone-700 dark:text-stone-200">Ostatni: <strong>${res.last}%</strong></span>
+              <span class="px-2.5 py-1 rounded-lg bg-paper-100 dark:bg-stone-800 text-stone-700 dark:text-stone-200">Najlepszy: <strong>${res.best}%</strong></span>
+            </div>
+          ` : `<span class="text-xs text-stone-500 dark:text-stone-400">Jeszcze nie rozpoczęto</span>`;
+
+          return `
+            <div class="flex flex-col justify-between p-5 rounded-2xl bg-white dark:bg-graphite-850 border border-paper-200 dark:border-stone-800 shadow-sm hover:border-forest-700/50 dark:hover:border-forest-600/60 transition-colors ${stage.isMixed ? 'sm:col-span-2 ring-1 ring-forest-700/20' : ''}">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="inline-block px-2.5 py-0.5 rounded-lg text-xs font-semibold ${stage.isMixed ? 'bg-forest-700 text-paper-50' : 'bg-paper-200 dark:bg-stone-800 text-stone-800 dark:text-stone-200'}">
+                    ${escapeHtml(stage.label)}
+                  </span>
+                  <span class="text-xs font-medium text-stone-500 dark:text-stone-400">${count} pytań</span>
+                </div>
+                <h2 class="text-base sm:text-lg font-bold text-stone-900 dark:text-stone-100 mb-1.5">${escapeHtml(stage.title)}</h2>
+                <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed mb-4">${escapeHtml(stage.desc)}</p>
+              </div>
+              <div class="pt-3 border-t border-paper-100 dark:border-stone-800 flex flex-wrap items-center justify-between gap-3">
+                ${badgeHtml}
+                <button onclick="app.startStage(${stage.id})" class="px-4 py-2 rounded-xl bg-forest-700 text-paper-50 text-sm font-semibold hover:bg-forest-800 transition-colors">
+                  ${res ? 'Rozwiąż ponownie' : 'Rozpocznij etap'}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        root.innerHTML = `
+          <div class="mb-6">
+            <h2 class="text-2xl font-bold tracking-tight text-stone-900 dark:text-stone-100">Etapy nauki</h2>
+            <p class="text-sm text-stone-600 dark:text-stone-300 mt-1">
+              Odpowiedzi i wyjaśnienia pozostają ukryte do momentu zakończenia etapu. Każde podejście oraz każda powtórka przetasowują kolejność opcji A–D.
+            </p>
+          </div>
+          ${resumeBanner}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${cardsHtml}
+            <!-- Karta uzupełniająca dla Tematów 1-4 -->
+            <div class="sm:col-span-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-5 rounded-2xl bg-paper-100 dark:bg-graphite-900 border border-dashed border-paper-300 dark:border-stone-700">
+              <div>
+                <div class="text-xs font-semibold uppercase tracking-wide text-stone-500 dark:text-stone-400 mb-1">Nieaktywna karta informacyjna</div>
+                <h3 class="text-base font-bold text-stone-800 dark:text-stone-200">Etap uzupełniający: Tematy 1–4 — oczekuje na ponowne załączenie paczki 1</h3>
+                <p class="text-xs text-stone-600 dark:text-stone-400 mt-1">
+                  Gdy dołączysz pytania z tematów 1–4 (Podstawowe informacje o prawie, Źródła prawa, Wykładnia, Stosunki prawne) w formacie JSON, aplikacja automatycznie doda je do bazy.
+                </p>
+              </div>
+              <button onclick="app.openImportModal()" class="shrink-0 px-4 py-2.5 rounded-xl border border-paper-300 dark:border-stone-600 bg-white dark:bg-graphite-800 text-stone-800 dark:text-stone-100 text-sm font-semibold hover:bg-paper-200 dark:hover:bg-stone-700 transition-colors">
+                Importuj JSON z kolejną częścią pytań
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      renderQuiz() {
+        const sess = this.state.activeSession;
+        if (!sess) {
+          this.navigate('stages');
+          return;
+        }
+        const root = document.getElementById('app-root');
+        const item = sess.items[sess.currentIndex];
+        const qObj = this.getQuestionById(item.id);
+        const total = sess.items.length;
+        const unanswered = this.getUnansweredCount();
+        const selected = sess.answers[item.id];
+        const progressPct = Math.round(((sess.currentIndex + 1) / total) * 100);
+
+        const optionsHtml = item.optionOrder.map((origIdx, dispIdx) => {
+          const isSelected = selected === dispIdx;
+          const cardCls = isSelected
+            ? 'border-stone-900 dark:border-paper-100 bg-paper-200/70 dark:bg-stone-800 ring-1 ring-stone-900 dark:ring-paper-100'
+            : 'border-paper-200 dark:border-stone-700 bg-white dark:bg-graphite-850 hover:border-stone-400 dark:hover:border-stone-500';
+          const badgeCls = isSelected
+            ? 'bg-stone-900 dark:bg-paper-100 text-paper-50 dark:text-stone-900'
+            : 'bg-paper-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300';
+          return `
+            <button type="button" onclick="app.selectOption(${dispIdx})" class="w-full text-left p-4 rounded-xl border transition-colors flex items-start gap-3.5 ${cardCls}">
+              <span class="shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-lg text-sm font-bold ${badgeCls}">
+                ${LETTERS[dispIdx]}
+              </span>
+              <span class="text-sm sm:text-base text-stone-900 dark:text-stone-100 leading-relaxed pt-0.5">${escapeHtml(qObj.opts[origIdx])}</span>
+            </button>
+          `;
+        }).join('');
+
+        // Neutralna siatka numerów pytań (ZERO sugerowania poprawności)
+        const gridHtml = sess.items.map((it, idx) => {
+          const answered = sess.answers[it.id] !== undefined;
+          const isCurrent = idx === sess.currentIndex;
+          let cls = 'bg-paper-100 dark:bg-stone-800 text-stone-600 dark:text-stone-400 border-paper-200 dark:border-stone-700';
+          if (answered) {
+            cls = 'bg-stone-800 dark:bg-stone-200 text-paper-50 dark:text-stone-900 border-stone-800 dark:border-stone-200';
+          }
+          if (isCurrent) {
+            cls += ' ring-2 ring-offset-2 ring-offset-paper-50 dark:ring-offset-graphite-950 ring-amberwarm-500 font-bold';
+          }
+          return `
+            <button type="button" onclick="app.goToQuestion(${idx})" aria-label="Pytanie ${idx + 1}${answered ? ' (odpowiedziane)' : ' (bez odpowiedzi)'}" class="h-9 rounded-lg border text-xs font-medium transition-colors ${cls}">
+              ${idx + 1}
+            </button>
+          `;
+        }).join('');
+
+        root.innerHTML = `
+          <div class="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wide text-stone-500 dark:text-stone-400">
+                ${escapeHtml(sess.title)}
+              </div>
+              <div class="text-lg font-bold text-stone-900 dark:text-stone-100 mt-0.5">
+                Pytanie ${sess.currentIndex + 1} z ${total}
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1.5 rounded-xl bg-paper-200 dark:bg-stone-800 text-xs font-semibold text-stone-800 dark:text-stone-200">
+                Bez odpowiedzi: ${unanswered}
+              </span>
+              <button onclick="app.requestFinishStage()" class="px-4 py-2 rounded-xl bg-forest-700 text-paper-50 text-xs sm:text-sm font-semibold hover:bg-forest-800 transition-colors">
+                Zakończ etap
+              </button>
+            </div>
+          </div>
+
+          <div class="w-full h-1.5 bg-paper-200 dark:bg-stone-800 rounded-full overflow-hidden mb-6">
+            <div class="h-full bg-stone-700 dark:bg-stone-300 transition-all duration-150" style="width:${progressPct}%"></div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <section class="lg:col-span-8 bg-white dark:bg-graphite-850 border border-paper-200 dark:border-stone-800 rounded-2xl p-5 sm:p-7 shadow-sm">
+              <div class="text-xs font-medium text-stone-500 dark:text-stone-400 mb-3">
+                ${escapeHtml(qObj.id)} · ${escapeHtml(qObj.topic)}
+              </div>
+              <h2 class="text-lg sm:text-xl font-semibold text-stone-900 dark:text-stone-100 leading-snug mb-6">
+                ${escapeHtml(qObj.q)}
+              </h2>
+              <div class="space-y-3 mb-7">
+                ${optionsHtml}
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-paper-100 dark:border-stone-800">
+                <button type="button" onclick="app.prevQuestion()" ${sess.currentIndex === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl border border-paper-300 dark:border-stone-700 text-sm font-medium text-stone-800 dark:text-stone-200 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-paper-100 dark:hover:bg-stone-800 transition-colors">
+                  Poprzednie pytanie
+                </button>
+                <div class="flex items-center gap-2">
+                  ${sess.currentIndex < total - 1
+                    ? `<button type="button" onclick="app.nextQuestion()" class="px-5 py-2.5 rounded-xl bg-stone-900 dark:bg-paper-100 text-paper-50 dark:text-stone-900 text-sm font-semibold hover:opacity-90 transition-opacity">Następne pytanie</button>`
+                    : `<button type="button" onclick="app.requestFinishStage()" class="px-5 py-2.5 rounded-xl bg-forest-700 text-paper-50 text-sm font-semibold hover:bg-forest-800 transition-colors">Zakończ etap</button>`
+                  }
+                </div>
+              </div>
+            </section>
+
+            <aside class="lg:col-span-4 bg-white dark:bg-graphite-850 border border-paper-200 dark:border-stone-800 rounded-2xl p-4 sm:p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-bold text-stone-900 dark:text-stone-100">Nawigacja po pytaniach</h3>
+                <span class="text-xs text-stone-500 dark:text-stone-400">${total - unanswered}/${total}</span>
+              </div>
+              <div class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-5 gap-2 max-h-72 overflow-y-auto pr-1">
+                ${gridHtml}
+              </div>
+              <div class="mt-4 pt-3 border-t border-paper-100 dark:border-stone-800 flex flex-wrap gap-3 text-xs text-stone-600 dark:text-stone-400">
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-stone-800 dark:bg-stone-200 inline-block"></span> Odpowiedziane</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-paper-100 dark:bg-stone-800 border border-paper-300 dark:border-stone-600 inline-block"></span> Bez odpowiedzi</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded ring-2 ring-amberwarm-500 inline-block"></span> Aktualne</span>
+              </div>
+            </aside>
+          </div>
+        `;
+      }
+
+      renderReportCard(d) {
+        const isCorrect = d.status === 'correct';
+        const isUnanswered = d.status === 'unanswered';
+        const badge = isCorrect
+          ? `<span class="px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-emerald-100 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-300">PRAWIDŁOWA</span>`
+          : isUnanswered
+            ? `<span class="px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-amber-100 text-amber-900 dark:bg-amber-950/60 dark:text-amber-300">BEZ ODPOWIEDZI</span>`
+            : `<span class="px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-red-100 text-red-900 dark:bg-red-950/60 dark:text-red-300">BŁĘDNA</span>`;
+
+        const borderCls = isCorrect
+          ? 'border-emerald-200 dark:border-emerald-900/60'
+          : isUnanswered
+            ? 'border-amber-200 dark:border-amber-900/60'
+            : 'border-red-200 dark:border-red-900/60';
+
+        return `
+          <article class="p-5 rounded-2xl bg-white dark:bg-graphite-850 border ${borderCls} space-y-2.5 text-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-medium text-stone-500 dark:text-stone-400">${escapeHtml(d.id)} · ${escapeHtml(d.topic)} · źródło: ${escapeHtml(d.src)}</span>
+              ${badge}
+            </div>
+            <p class="font-semibold text-stone-900 dark:text-stone-100"><strong>Pytanie:</strong> ${escapeHtml(d.q)}</p>
+            <p class="${isCorrect ? 'text-emerald-800 dark:text-emerald-300' : 'text-red-800 dark:text-red-300'}">
+              <strong>Moja odpowiedź:</strong> ${d.userLetter ? `${d.userLetter} — ` : ''}${escapeHtml(d.userText)}
+            </p>
+            <p class="text-emerald-800 dark:text-emerald-300">
+              <strong>Prawidłowa odpowiedź:</strong> ${d.correctLetter} — ${escapeHtml(d.correctText)}
+            </p>
+            <p class="text-stone-700 dark:text-stone-300">
+              <strong>Wyjaśnienie:</strong> ${escapeHtml(d.exp)}
+            </p>
+            <p class="p-2.5 rounded-xl bg-paper-100 dark:bg-stone-800/80 text-stone-800 dark:text-stone-200">
+              <strong>Co zapamiętać:</strong> ${escapeHtml(d.rem)}
+            </p>
+          </article>
+        `;
+      }
+
+      toggleCorrectInReport() {
+        this.state.showCorrectInReport = !this.state.showCorrectInReport;
+        this.renderReport();
+      }
+
+      renderReport() {
+        const rep = this.state.lastReport;
+        if (!rep) {
+          this.navigate('stages');
+          return;
+        }
+        const root = document.getElementById('app-root');
+        const wrongItems = rep.details.filter(d => d.status !== 'correct');
+        const correctItems = rep.details.filter(d => d.status === 'correct');
+        const nextStage = STAGES.find(s => s.id === (rep.stageId || 0) + 1);
+
+        const perfectBanner = wrongItems.length === 0 ? `
+          <div class="mb-6 p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200">
+            <h3 class="text-base font-bold mb-1">
+              ${rep.isRetry ? 'Powtórka zaliczona na 100%.' : 'Wszystkie odpowiedzi są prawidłowe (100%).'}
+            </h3>
+            <p class="text-sm">Świetny wynik — możesz bezpiecznie przejść do kolejnego etapu lub do pełnego testu mieszanego.</p>
+          </div>
+        ` : '';
+
+        root.innerHTML = `
+          <div class="mb-6">
+            <div class="text-xs font-semibold uppercase tracking-wide text-stone-500 dark:text-stone-400">Raport końcowy</div>
+            <h2 class="text-2xl font-bold text-stone-900 dark:text-stone-100 mt-0.5">${escapeHtml(rep.title)}</h2>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6">
+            <div class="p-4 rounded-2xl bg-white dark:bg-graphite-850 border border-paper-200 dark:border-stone-800">
+              <div class="text-xs text-stone-500 dark:text-stone-400">Wszystkie</div>
+              <div class="text-2xl font-bold mt-1">${rep.total}</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900">
+              <div class="text-xs text-emerald-800 dark:text-emerald-300">Prawidłowe</div>
+              <div class="text-2xl font-bold text-emerald-800 dark:text-emerald-300 mt-1">${rep.correctCount}</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900">
+              <div class="text-xs text-red-800 dark:text-red-300">Błędne</div>
+              <div class="text-2xl font-bold text-red-800 dark:text-red-300 mt-1">${rep.wrongCount}</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900">
+              <div class="text-xs text-amber-800 dark:text-amber-300">Bez odpowiedzi</div>
+              <div class="text-2xl font-bold text-amber-800 dark:text-amber-300 mt-1">${rep.unansweredCount}</div>
+            </div>
+            <div class="col-span-2 sm:col-span-1 p-4 rounded-2xl bg-stone-900 dark:bg-paper-100 text-paper-50 dark:text-stone-900">
+              <div class="text-xs opacity-80">Wynik</div>
+              <div class="text-2xl font-bold mt-1">${rep.pct}%</div>
+            </div>
+          </div>
+
+          ${perfectBanner}
+
+          <div class="flex flex-wrap items-center gap-3 mb-8">
+            ${wrongItems.length > 0 ? `
+              <button onclick="app.startRetryFromReport()" class="px-5 py-2.5 rounded-xl bg-forest-700 text-paper-50 text-sm font-semibold hover:bg-forest-800 transition-colors">
+                Powtórz tylko błędne pytania (${wrongItems.length})
+              </button>
+            ` : ''}
+            ${nextStage ? `
+              <button onclick="app.startStage(${nextStage.id})" class="px-5 py-2.5 rounded-xl border border-forest-700 text-forest-700 dark:text-emerald-300 dark:border-emerald-500 text-sm font-semibold hover:bg-forest-700/10 transition-colors">
+                Przejdź do następnego etapu
+              </button>
+            ` : ''}
+            <button onclick="app.navigate('stages')" class="px-5 py-2.5 rounded-xl border border-paper-300 dark:border-stone-700 text-sm font-medium hover:bg-paper-100 dark:hover:bg-stone-800 transition-colors">
+              Wróć do listy etapów
+            </button>
+          </div>
+
+          ${wrongItems.length > 0 ? `
+            <section class="mb-8">
+              <h3 class="text-lg font-bold text-stone-900 dark:text-stone-100 mb-3">
+                Pytania błędne i bez odpowiedzi (${wrongItems.length})
+              </h3>
+              <div class="space-y-4">
+                ${wrongItems.map(d => this.renderReportCard(d)).join('')}
+              </div>
+            </section>
+          ` : ''}
+
+          ${correctItems.length > 0 ? `
+            <section>
+              <button onclick="app.toggleCorrectInReport()" class="px-4 py-2 rounded-xl border border-paper-300 dark:border-stone-700 text-sm font-medium hover:bg-paper-100 dark:hover:bg-stone-800 transition-colors mb-3">
+                ${this.state.showCorrectInReport ? 'Ukryj' : 'Pokaż'} prawidłowe odpowiedzi (${correctItems.length})
+              </button>
+              ${this.state.showCorrectInReport ? `
+                <div class="space-y-4 mt-2">
+                  ${correctItems.map(d => this.renderReportCard(d)).join('')}
+                </div>
+              ` : ''}
+            </section>
+          ` : ''}
+        `;
+      }
+
+      renderStats() {
+        const root = document.getElementById('app-root');
+        const allQ = this.getAllQuestions();
+        const mistakeEntries = Object.entries(this.state.mistakes)
+          .filter(([, count]) => count > 0)
+          .sort((a, b) => b[1] - a[1]);
+
+        const stageRows = STAGES.map(stage => {
+          const res = this.state.stageResults[stage.id];
+          const count = stage.isMixed ? allQ.length : allQ.filter(q => q.stage === stage.id).length;
+          return `
+            <tr class="border-b border-paper-100 dark:border-stone-800 last:border-0">
+              <td class="py-3 pr-4 font-medium text-stone-900 dark:text-stone-100">${escapeHtml(stage.label)}: ${escapeHtml(stage.title)}</td>
+              <td class="py-3 px-2 text-center text-stone-600 dark:text-stone-400">${count}</td>
+              <td class="py-3 px-2 text-center">${res ? `${res.attempts}` : '0'}</td>
+              <td class="py-3 px-2 text-center font-semibold">${res ? `${res.last}%` : 'Brak'}</td>
+              <td class="py-3 pl-2 text-right font-semibold text-forest-700 dark:text-emerald-400">${res ? `${res.best}%` : 'Brak'}</td>
+            </tr>
+          `;
+        }).join('');
+
+        const weakTopics = {};
+        for (const [qId, cnt] of mistakeEntries) {
+          const q = this.getQuestionById(qId);
+          if (!q) continue;
+          weakTopics[q.topic] = (weakTopics[q.topic] || 0) + cnt;
+        }
+        const weakTopicList = Object.entries(weakTopics).sort((a, b) => b[1] - a[1]).slice(0, 10);
+
+        const mistakesHtml = mistakeEntries.length === 0
+          ? `<p class="text-sm text-stone-600 dark:text-stone-400">Brak zapisanych błędów. Rozwiąż pierwszy etap, aby zbudować listę zagadnień do powtórki.</p>`
+          : mistakeEntries.slice(0, 20).map(([qId, cnt]) => {
+              const q = this.getQuestionById(qId);
+              if (!q) return '';
+              return `
+                <div class="p-4 rounded-xl bg-white dark:bg-graphite-850 border border-paper-200 dark:border-stone-800">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="text-xs font-medium text-stone-500 dark:text-stone-400">${escapeHtml(q.id)} · ${escapeHtml(q.topic)} (${escapeHtml(q.src)})</span>
+                    <span class="px-2 py-0.5 rounded-lg text-xs font-semibold bg-red-100 text-red-900 dark:bg-red-950/60 dark:text-red-300">Pomyłek: ${cnt}</span>
+                  </div>
+                  <p class="text-sm font-medium text-stone-900 dark:text-stone-100 mb-2">${escapeHtml(q.q)}</p>
+                  <p class="text-xs p-2.5 rounded-lg bg-paper-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200">
+                    <strong>Co zapamiętać:</strong> ${escapeHtml(q.rem)}
+                  </p>
+                </div>
+              `;
+            }).join('');
+
+        root.innerHTML = `
+          <div class="mb-6">
+            <h2 class="text-2xl font-bold text-stone-900 dark:text-stone-100">Statystyki i trudne pojęcia</h2>
+            <p class="text-sm text-stone-600 dark:text-stone-300 mt-1">
+              Wyniki poszczególnych etapów oraz automatycznie zbierana lista zasad „Co zapamiętać” z pytań, w których wystąpił błąd.
+            </p>
+          </div>
+
+          <section class="p-5 rounded-2xl bg-white dark:bg-graphite-850 border border-paper-200 dark:border-stone-800 mb-6 overflow-x-auto">
+            <h3 class="text-base font-bold mb-3">Wyniki per etap</h3>
+            <table class="w-full text-sm min-w-[560px]">
+              <thead>
+                <tr class="text-left text-xs uppercase tracking-wide text-stone-500 dark:text-stone-400 border-b border-paper-200 dark:border-stone-700">
+                  <th class="py-2 pr-4">Etap</th>
+                  <th class="py-2 px-2 text-center">Pytań</th>
+                  <th class="py-2 px-2 text-center">Prób</th>
+                  <th class="py-2 px-2 text-center">Ostatni</th>
+                  <th class="py-2 pl-2 text-right">Najlepszy</th>
+                </tr>
+              </thead>
+              <tbody>${stageRows}</tbody>
+            </table>
+          </section>
+
+          ${weakTopicList.length > 0 ? `
+            <section class="p-5 rounded-2xl bg-white dark:bg-graphite-850 border border-paper-200 dark:border-stone-800 mb-6">
+              <h3 class="text-base font-bold mb-3">Zagadnienia wymagające dodatkowej nauki</h3>
+              <div class="flex flex-wrap gap-2">
+                ${weakTopicList.map(([topic, cnt]) => `
+                  <span class="px-3 py-1.5 rounded-xl bg-amberwarm-100 dark:bg-amber-950/50 text-amber-900 dark:text-amber-200 text-xs font-semibold">
+                    ${escapeHtml(topic)} (${cnt})
+                  </span>
+                `).join('')}
+              </div>
+            </section>
+          ` : ''}
+
+          <section>
+            <h3 class="text-base font-bold mb-3">Najczęściej mylone pytania i definicje do zapamiętania</h3>
+            <div class="space-y-3">
+              ${mistakesHtml}
+            </div>
+          </section>
+        `;
+      }
+
+      renderAudit() {
+        const root = document.getElementById('app-root');
+        const rows = AUDIT_DATA.coverage.map(row => `
+          <tr class="border-b border-paper-100 dark:border-stone-800 last:border-0 align-top">
+            <td class="py-3 pr-4 font-semibold text-stone-900 dark:text-stone-100 whitespace-nowrap">${escapeHtml(row.stage)}</td>
+            <td class="py-3 px-2 text-stone-800 dark:text-stone-200">${escapeHtml(row.topic)}</td>
+            <td class="py-3 px-2 text-center font-bold">${row.questions}</td>
+            <td class="py-3 px-2 text-xs text-stone-600 dark:text-stone-300">${escapeHtml(row.status)}</td>
+            <td class="py-3 pl-2 text-xs text-stone-500 dark:text-stone-400">${escapeHtml(row.files)}</td>
+          </tr>
+        `).join('');
+
+        const notes = AUDIT_DATA.notes.map(n => `
+          <li class="p-3.5 rounded-xl bg-paper-100 dark:bg-stone-800/70 text-sm text-stone-800 dark:text-stone-200 leading-relaxed">
+            ${escapeHtml(n)}
+          </li>
+        `).join('');
+
+        root.innerHTML = `
+          <div class="mb-6">
+            <h2 class="text-2xl font-bold text-stone-900 dark:text-stone-100">Mapa pokrycia i audyt źródeł</h2>
+            <p class="text-sm text-stone-600 dark:text-stone-300 mt-1">
+              Weryfikacja pokrycia zagadnień dla Tematów 5–9 (łącznie ${BASE_QUESTIONS.length} pytań bazowych) oraz zestawienie luk i uwag redakcyjnych w materiałach.
+            </p>
+          </div>
+
+          <section class="p-5 rounded-2xl bg-white dark:bg-graphite-850 border border-paper-200 dark:border-stone-800 mb-6 overflow-x-auto">
+            <h3 class="text-base font-bold mb-3">Weryfikacja pokrycia materiału</h3>
+            <table class="w-full text-sm min-w-[680px]">
+              <thead>
+                <tr class="text-left text-xs uppercase tracking-wide text-stone-500 dark:text-stone-400 border-b border-paper-200 dark:border-stone-700">
+                  <th class="py-2 pr-4">Etap</th>
+                  <th class="py-2 px-2">Temat</th>
+                  <th class="py-2 px-2 text-center">Pytań</th>
+                  <th class="py-2 px-2">Status pokrycia</th>
+                  <th class="py-2 pl-2">Pliki źródłowe</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </section>
+
+          <section class="p-5 rounded-2xl bg-white dark:bg-graphite-850 border border-paper-200 dark:border-stone-800">
+            <h3 class="text-base font-bold mb-3">Braki, sprzeczności i uwagi redakcyjne w materiałach</h3>
+            <ul class="space-y-2.5">
+              ${notes}
+            </ul>
+          </section>
+        `;
+      }
+    }
+
+    const app = new QuizApp();
+  </script>
+</body>
+</html>
